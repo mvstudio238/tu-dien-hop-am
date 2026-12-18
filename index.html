@@ -1,0 +1,2446 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Từ điển hợp âm</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Lora:ital,wght@0,500;0,600;1,500&family=Noto+Music&display=swap" rel="stylesheet" />
+<style>
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+  body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+</style>
+<style>
+  :root{
+    color-scheme: light dark;
+    --bg:#e9edf1;
+    --surface:#ffffff;
+    --surface-2:#f1f4f7;
+    --ink:#18202a;
+    --muted:#5d6a78;
+    --line:#d5dce3;
+    --accent:#a8323a;          /* red piano felt */
+    --accent-strong:#8f2830;
+    --accent-tint:#f7e3e1;
+    --teal:#1e6b66;
+    --teal-tint:#dcefec;
+    --brass:#a87b24;
+    --panel:#161c25;
+    --panel-2:#202834;
+    --panel-ink:#f4f1ea;
+    --panel-muted:#aeb9c6;
+    --paper:#fffdf7;
+    --paper-ink:#1b1e24;
+    --shadow:0 1px 2px rgba(20,30,45,.05), 0 10px 30px rgba(20,30,45,.07);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#10141a;
+      --surface:#1a212c;
+      --surface-2:#222b38;
+      --ink:#eef1f5;
+      --muted:#a5b1bf;
+      --line:#303b4a;
+      --accent:#e0787d;
+      --accent-strong:#eda0a4;
+      --accent-tint:#3d262b;
+      --teal:#5fc0b5;
+      --teal-tint:#1e3534;
+      --brass:#d9ae5f;
+      --panel:#0b0f15;
+      --panel-2:#171f2a;
+      --shadow:0 1px 2px rgba(0,0,0,.3), 0 12px 32px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size:16px; line-height:1.55;
+  }
+  main{max-width:1120px; margin:0 auto; padding:10px 18px 40px}
+  button{font:inherit; cursor:pointer; color:inherit}
+  button:focus-visible, input:focus-visible, summary:focus-visible{
+    outline:3px solid var(--brass); outline-offset:2px;
+  }
+  .sr-only{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+  .music{font-family:"Noto Music","Apple Symbols","Segoe UI Symbol",serif}
+
+  /* ---------- Search panel (the piano) ---------- */
+  .search-panel{
+    background:var(--panel); color:var(--panel-ink);
+    border-radius:18px; padding:13px 20px 11px; box-shadow:var(--shadow);
+    position:relative; overflow:hidden;
+  }
+  .search-panel::before{ /* red felt strip */
+    content:""; position:absolute; inset:0 0 auto 0; height:6px; background:#a8323a;
+  }
+  .search-head{display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 14px; margin:1px 0 8px}
+  .search-panel h1{
+    font-family:Lora, Georgia, serif; font-weight:600;
+    font-size:22px; line-height:1.15; margin:0; letter-spacing:-.01em; white-space:nowrap;
+  }
+  .search-panel .lede{margin:0; color:var(--panel-muted); font-size:13.5px; line-height:1.4}
+  .search-panel .lede b{color:var(--panel-ink); font-weight:600}
+  .search-row{display:flex; gap:10px; flex-wrap:wrap}
+  .search-box{
+    flex:1 1 320px; min-width:0; display:flex; align-items:center; gap:10px;
+    background:#fffdf7; border-radius:12px; padding:3px 8px 3px 16px;
+  }
+  .search-box svg{flex:none; color:#8a929e}
+  #chordInput{
+    flex:1; min-width:0; border:0; background:transparent; color:#18202a;
+    font-family:Lora, Georgia, serif; font-weight:600; font-size:24px; line-height:1.2;
+    padding:4px 0; letter-spacing:.01em;
+  }
+  #chordInput::placeholder{color:#a7aeb8; font-size:20px}
+  #chordInput:focus{outline:none}
+  .search-box:focus-within{outline:3px solid var(--brass); outline-offset:2px}
+  .btn-lookup{
+    border:0; background:#a8323a; color:#fff; font-weight:700; font-size:16px;
+    border-radius:12px; padding:0 26px; min-height:46px;
+  }
+  .btn-lookup:hover{background:#8f2830}
+  .error{
+    margin:10px 0 0; background:#3a2126; color:#f3c9c9; border:1px solid #6b343b;
+    border-radius:12px; padding:12px 16px; font-size:14.5px;
+  }
+  .examples{display:flex; flex-wrap:wrap; gap:5px; align-items:center; margin-top:8px}
+  .examples .cap{color:var(--panel-muted); font-size:13px; margin-right:2px}
+  .chip{
+    border:1px solid #3a4556; background:var(--panel-2); color:var(--panel-ink);
+    border-radius:999px; padding:2px 10px; min-height:30px;
+    font-family:Lora, Georgia, serif; font-weight:600; font-size:14.5px;
+  }
+  .chip:hover{border-color:#5a6a80; background:#26303f}
+  .chip.random{font-family:"Be Vietnam Pro",sans-serif; font-size:13px; font-weight:600; color:var(--panel-muted)}
+
+  /* ---------- Quick picker ---------- */
+  /* Above the jazz strip, always closed on load, so the closed
+     state is a single thin title row in the one-page budget. */
+  .picker{
+    margin-top:8px; background:var(--surface); border:1px solid var(--line);
+    border-radius:14px; box-shadow:var(--shadow);
+  }
+  .picker summary{
+    cursor:pointer; padding:5px 12px; font-weight:600; font-size:14.5px; line-height:1.3;
+    list-style:none; display:flex; align-items:center; gap:8px; min-height:36px;
+  }
+  .picker summary::-webkit-details-marker{display:none}
+  .picker summary .hint{color:var(--muted); font-weight:400; font-size:13.5px}
+  .picker summary .chev{margin-left:auto; color:var(--muted); transition:transform .18s}
+  .picker[open] summary .chev{transform:rotate(180deg)}
+  .picker-body{padding:2px 16px 18px; border-top:1px solid var(--line)}
+  .picker-label{font-size:13px; font-weight:700; color:var(--muted); margin:18px 0 9px; letter-spacing:.04em}
+  .pick-row{display:flex; flex-wrap:wrap; gap:7px}
+  .pick{
+    border:1px solid var(--line); background:var(--surface-2); border-radius:10px;
+    padding:7px 14px; min-height:40px; font-weight:600; font-size:14.5px;
+  }
+  .pick.root{font-family:Lora, Georgia, serif; font-size:17px; min-width:50px}
+  .pick:hover{border-color:var(--muted)}
+  .pick[aria-pressed="true"]{background:var(--ink); color:var(--bg); border-color:var(--ink)}
+
+  /* ---------- Jazz symbols ---------- */
+  /* One thin strip above the staves: title and every symbol,
+     N.C. and % included, share a single row at panel widths.
+     The long explanation lives below the staves instead. */
+  .jazz-panel{
+    margin-top:8px; background:var(--surface); border:1px solid var(--line);
+    border-radius:14px; box-shadow:var(--shadow); padding:6px 12px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .jazz-head{flex:none; display:flex; align-items:baseline; gap:6px}
+  .jazz-head h2{font-family:Lora, Georgia, serif; font-weight:600; font-size:15.5px; margin:0; line-height:1.2; white-space:nowrap}
+  .jazz-head p{margin:0; color:var(--muted); font-size:13px}
+  .jazz-head p b{color:var(--ink)}
+  .jazz-grid{flex:1 1 auto; min-width:0; display:flex; flex-wrap:wrap; gap:4px; align-items:center}
+  .jazz-sym{
+    border:1px solid var(--line); background:var(--surface-2); color:var(--ink);
+    border-radius:999px; padding:3px 8px; min-height:32px;
+    font-family:Lora, Georgia, serif; font-weight:600; font-size:14.5px; line-height:1.2;
+    display:inline-flex; align-items:center; white-space:nowrap;
+  }
+  .jazz-more-below{
+    margin-top:10px; background:var(--surface); border:1px solid var(--line);
+    border-radius:14px; box-shadow:var(--shadow); padding:4px 16px 6px;
+  }
+  button.jazz-sym:hover{border-color:var(--muted)}
+  button.jazz-sym[aria-pressed="true"]{border-color:var(--accent); background:var(--accent-tint)}
+  .jazz-sym.reference{border-style:dashed; background:transparent; color:var(--muted); cursor:default}
+  .jazz-more{margin-top:6px}
+  .jazz-more-below{margin-top:10px}
+  .jazz-more summary{
+    cursor:pointer; color:var(--muted); font-size:13px; font-weight:600;
+    list-style:none; display:inline-flex; align-items:center; gap:6px; padding:4px 2px;
+  }
+  .jazz-more summary::-webkit-details-marker{display:none}
+  .jazz-more summary .chev{transition:transform .18s}
+  .jazz-more[open] summary .chev{transform:rotate(180deg)}
+  .jazz-more summary:hover{color:var(--ink)}
+  .jazz-explain{
+    display:grid; grid-template-columns:1fr 1fr; gap:2px 32px;
+    border-top:1px solid var(--line); margin-top:6px; padding-top:10px;
+  }
+  .jazz-row{font-size:13px; line-height:1.5; padding:4px 0; color:var(--muted)}
+  .jazz-row .glyph{font-family:Lora, Georgia, serif; font-weight:600; font-size:16px; color:var(--ink)}
+  .jazz-row .notes{font-family:Lora, Georgia, serif; font-weight:600; font-size:13.5px; color:var(--ink)}
+  .jazz-foot{color:var(--muted); font-size:13px; line-height:1.7; margin:12px 0 4px}
+  .jazz-foot code{
+    font-family:Lora, Georgia, serif; font-weight:600; font-size:14px; color:var(--ink);
+    background:var(--surface-2); border:1px solid var(--line); border-radius:7px; padding:0 6px; white-space:nowrap;
+  }
+  .equivalence{
+    display:none; font-family:Lora, Georgia, serif; font-weight:600; font-size:15.5px;
+  }
+  .equivalence.on{display:block}
+  .equivalence .eq-sign{color:var(--muted)}
+  .equivalence small{font-family:"Be Vietnam Pro",sans-serif; font-weight:400; font-size:13px; color:var(--muted)}
+  .chord-note{
+    margin-top:10px; background:var(--teal-tint); border:1px solid var(--line);
+    border-radius:12px; padding:10px 14px; font-size:13.5px;
+  }
+  .chord-note p{margin:0}
+  .alt-controls{display:flex; flex-wrap:wrap; gap:14px 28px; margin-top:14px}
+  .alt-controls .ctl-label{margin-bottom:6px}
+
+  /* ---------- Result header: one compact strip ---------- */
+  .result-head{
+    margin-top:8px; display:flex; gap:4px 24px; align-items:center; flex-wrap:wrap;
+    background:var(--surface); border:1px solid var(--line);
+    border-radius:var(--radius); box-shadow:var(--shadow); padding:8px 16px 9px;
+  }
+  .result-main{min-width:0; flex:1 1 380px}
+  .result-title{display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 13px}
+  .symbol{
+    font-family:Lora, Georgia, serif; font-weight:600; letter-spacing:-.01em;
+    font-size:32px; line-height:1.05;
+  }
+  .symbol .slash{color:var(--muted)}
+  .vn-name{font-family:Lora, Georgia, serif; font-style:italic; font-size:15.5px}
+  .desc{color:var(--muted); margin:1px 0 0; font-size:13px; line-height:1.4}
+  .formula-box{
+    margin-left:auto; display:flex; flex-wrap:wrap; gap:4px 24px; align-items:center;
+    background:var(--surface-2); border:1px solid var(--line);
+    border-radius:12px; padding:5px 12px;
+  }
+  .formula-item{display:flex; flex-direction:column}
+  .formula-box .k{font-size:10.5px; font-weight:700; letter-spacing:.06em; color:var(--muted); text-transform:uppercase; line-height:1.3}
+  .formula-box .v{font-family:Lora, Georgia, serif; font-weight:600; font-size:16.5px; line-height:1.25; white-space:nowrap}
+
+  /* note pills */
+  .notes-row{display:flex; flex-wrap:wrap; align-items:center; gap:6px 13px; flex:1 1 100%; margin-top:2px}
+  .pills{display:flex; flex-wrap:wrap; gap:6px}
+  .pill{
+    border:1px solid var(--line); background:var(--surface); border-radius:999px;
+    padding:2px 12px; min-height:34px;
+    display:inline-flex; align-items:baseline; gap:7px;
+    transition:background .12s, border-color .12s;
+  }
+  .pill:hover{border-color:var(--muted)}
+  .pill .n{font-family:Lora, Georgia, serif; font-weight:600; font-size:17px; line-height:1.15}
+  .pill .d{font-size:11.5px; color:var(--muted); font-weight:600; white-space:nowrap}
+  .pill.playing{background:#f0c46a; border-color:#c79a3d; color:#2a1f08}
+  .pill.playing .d{color:#6d5518}
+  .pills-cap{color:var(--muted); font-size:12.5px; margin:0}
+
+  /* ---------- Shared controls ---------- */
+  .ctl-label{font-size:12.5px; font-weight:700; letter-spacing:.06em; color:var(--muted); text-transform:uppercase; margin-bottom:7px}
+  .segmented{display:inline-flex; background:var(--surface-2); border:1px solid var(--line); border-radius:12px; padding:3px; gap:2px; flex-wrap:wrap}
+  .segmented button{
+    border:0; background:transparent; border-radius:9px; padding:5px 13px;
+    font-weight:600; font-size:13.5px; color:var(--muted); min-height:32px;
+  }
+  .segmented button[aria-pressed="true"]{background:var(--surface); color:var(--ink); box-shadow:0 1px 4px rgba(20,30,45,.14)}
+  @media (prefers-color-scheme: dark){
+    .segmented button[aria-pressed="true"]{background:#333f50}
+  }
+
+  /* ---------- Staves ---------- */
+  .staff-tools{
+    display:flex; flex-wrap:wrap; gap:8px 22px; align-items:center;
+    margin:6px auto 6px; max-width:880px;
+  }
+  #inversionWrap{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+  #inversionWrap .ctl-label{margin:0}
+  .staff-tools h2{
+    font-family:Lora, Georgia, serif; font-weight:600; font-size:19px; margin:0 auto 0 0; line-height:1.2;
+  }
+  .toggle-names{
+    border:1px solid var(--line); background:var(--surface); border-radius:12px;
+    padding:5px 12px; font-weight:600; font-size:13.5px; min-height:38px;
+    display:inline-flex; align-items:center; gap:9px;
+  }
+  .toggle-names .dot{width:10px; height:10px; border-radius:50%; background:var(--line); flex:none}
+  .toggle-names[aria-pressed="true"] .dot{background:var(--teal)}
+  .inversion-note{color:var(--muted); font-size:14px}
+  /* One row, treble left and bass right, all the way down to panel
+     widths — the cards only stack on a phone, where half a row would
+     make the noteheads too small to read (see the 640px query). */
+  .staves{display:grid; grid-template-columns:1fr 1fr; gap:12px; max-width:880px; margin:0 auto}
+  .staff-card{
+    background:var(--paper); color:var(--paper-ink); border-radius:var(--radius);
+    border:1px solid var(--line); box-shadow:var(--shadow); overflow:hidden; min-width:0;
+  }
+  .staff-head{
+    display:flex; align-items:center; gap:7px; padding:7px 12px 0; flex-wrap:nowrap;
+  }
+  .hand-tag{width:10px; height:10px; border-radius:3px; flex:none}
+  .hand-tag.right{background:#a8323a}
+  .hand-tag.left{background:#1e6b66}
+  .staff-head h3{margin:0; font-size:15.5px; font-weight:700; white-space:nowrap}
+  .staff-head .sub{color:#6a7280; font-size:12.5px; white-space:nowrap}
+  .staff-plays{margin-left:auto; display:flex; gap:6px; flex:none}
+  .mini-play{
+    border:1px solid #ddd6c8; background:#f6f1e6; color:#33383f; border-radius:9px;
+    padding:4px 10px; font-weight:700; font-size:13px; min-height:34px;
+    display:inline-flex; align-items:center; gap:5px; white-space:nowrap;
+  }
+  .mini-play:hover{border-color:#bfb5a0}
+  .staff-svg{display:block; width:100%; max-width:380px; height:auto; margin:0 auto}
+  .staff-line{stroke:#2b2f36; stroke-width:1.4}
+  .ledger{stroke:#2b2f36; stroke-width:1.6}
+  .barline{stroke:#2b2f36}
+  .clef{fill:#1b1e24; font-family:"Noto Music","Apple Symbols","Segoe UI Symbol",serif}
+  .accidental{fill:#1b1e24; font-family:"Noto Music","Apple Symbols","Segoe UI Symbol",serif}
+  .notehead{fill:transparent; stroke:#1b1e24; stroke-width:4.8}
+  .note-halo{fill:#f0c46a; opacity:0}
+  .staff-note{cursor:pointer}
+  .staff-note.playing .notehead{stroke:#8f2830}
+  .staff-note.playing .note-halo{opacity:.85}
+  .staff-note.playing .accidental{fill:#8f2830}
+  .note-label{font-family:Lora, "Noto Music", Georgia, serif; font-weight:600; font-size:21px; fill:#33383f}
+  .label-leader{stroke:#c9c1ae; stroke-width:1.2; stroke-dasharray:2 4}
+  .staff-foot{margin:0; padding:1px 12px 8px; color:#6a7280; font-size:12.5px; line-height:1.45}
+  .staff-foot b{color:#33383f}
+
+  /* ---------- Keyboard ---------- */
+  /* A slim strip, not a full-width slab: the SVG caps its own width
+     by how many white keys the chord actually spans (see
+     keyboardSVG), so a plain triad sits centred at piano-like
+     proportions and only a wide chord like C13 uses the whole card. */
+  .keys-card{
+    margin-top:10px; background:var(--surface); border:1px solid var(--line);
+    border-radius:14px; box-shadow:var(--shadow); padding:11px 16px 9px;
+  }
+  .keys-head{display:flex; flex-wrap:wrap; gap:3px 16px; align-items:baseline; margin-bottom:8px}
+  .keys-head h3{font-family:Lora, Georgia, serif; font-weight:600; font-size:16.5px; line-height:1.25; margin:0}
+  .legend{display:flex; gap:13px; flex-wrap:wrap; color:var(--muted); font-size:12.5px; margin-left:auto}
+  .legend span{display:inline-flex; align-items:center; gap:6px}
+  .legend i{width:9px; height:9px; border-radius:2.5px; display:inline-block}
+  .legend .midc-key{color:var(--brass); display:inline-flex}
+  .keys-svg{display:block; width:100%; height:auto; margin:0 auto}
+  .white-key{fill:#fffdf7; stroke:#c3c8d0; stroke-width:1; cursor:pointer}
+  .black-key{fill:#1c2129; stroke:#0d1015; stroke-width:1; cursor:pointer}
+  .white-key.mark-right{fill:#f4d7d4}
+  .white-key.mark-left{fill:#cfe6e1}
+  .black-key.mark-right{fill:#a8323a}
+  .black-key.mark-left{fill:#1e6b66}
+  .white-key.playing, .black-key.playing{fill:#f0c46a !important}
+  .key-label{font-family:Lora, Georgia, serif; font-weight:600; font-size:15.5px; fill:var(--ink); text-anchor:middle}
+  .midc-tick{fill:var(--brass)}
+
+  /* ---------- Analysis ---------- */
+  .below{display:grid; grid-template-columns:1.55fr 1fr; gap:16px; margin-top:16px}
+  .card{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    box-shadow:var(--shadow); padding:20px 22px;
+  }
+  .card h3{font-family:Lora, Georgia, serif; font-weight:600; font-size:21px; margin:0 0 12px}
+  table{border-collapse:collapse; width:100%; font-size:14.5px}
+  th{ text-align:left; color:var(--muted); font-size:12px; letter-spacing:.06em; text-transform:uppercase;
+      padding:6px 10px 8px 0; border-bottom:1px solid var(--line)}
+  td{padding:10px 10px 10px 0; border-bottom:1px solid var(--line); vertical-align:middle}
+  tr:last-child td{border-bottom:0}
+  td.note-cell{font-family:Lora, Georgia, serif; font-weight:600; font-size:20px}
+  td .vn{color:var(--muted); font-size:13px; font-family:"Be Vietnam Pro",sans-serif; font-weight:400; margin-left:6px}
+  .finger-row{display:flex; align-items:center; gap:12px; padding:9px 0; border-bottom:1px solid var(--line)}
+  .finger-row:last-of-type{border-bottom:0}
+  .finger-row .who{font-size:13.5px; color:var(--muted); font-weight:600; min-width:78px}
+  .fingers{display:flex; gap:6px; flex-wrap:wrap}
+  .finger{
+    width:34px; height:34px; border-radius:50%; display:grid; place-items:center;
+    font-weight:700; font-size:15px; border:1.5px solid var(--line); background:var(--surface-2);
+  }
+  .finger.right{border-color:#d99a9e; background:var(--accent-tint)}
+  .finger.left{border-color:#8fc2bb; background:var(--teal-tint)}
+  .card .note{color:var(--muted); font-size:14px; margin:13px 0 0}
+  .supported{margin-top:26px; color:var(--muted); font-size:13.5px; line-height:1.8}
+  .supported code{
+    font-family:Lora, Georgia, serif; font-weight:600; font-size:14.5px; color:var(--ink);
+    background:var(--surface-2); border:1px solid var(--line); border-radius:7px; padding:1px 7px;
+    white-space:nowrap;
+  }
+
+  @media (max-width:860px){
+    .below{grid-template-columns:1fr}
+    .formula-box{margin-left:0}
+  }
+  @media (max-width:760px){
+    /* the hand is named again in the caption under each staff */
+    .staff-head .sub{display:none}
+    .picker summary .hint{display:none}
+  }
+  /* Split per-hand keyboards exist only for phones (see below). */
+  .keys-split{display:none}
+  /* The piano grand staff exists only for portrait phones; the
+     desktop keeps its two side-by-side cards exactly as approved. */
+  .grand-card{display:none}
+  /* Short labels exist only for the phone layout below. */
+  .toggle-short, .random-short{display:none}
+
+  /* ---------- Phones: a layout of its own, not a shrunk desktop ----------
+     Portrait phones get the staff first: search, result, then ONE
+     piano grand staff — khoá Sol above khoá Fa on a single card,
+     joined by a brace — with the picker and jazz strip moved below
+     it. QQ tried two full-width staff cards on a real iPhone and the
+     notes were still too big for one page, so the grand staff is
+     drawn genuinely smaller (a 12.5px staff space instead of the
+     ~20px the two cards rendered at), while note names, accidentals
+     and line positions stay readable. Every control is a comfortable
+     thumb target (~44px), the input stays well over 16px so iPhone
+     never zooms the page on focus, and nothing scrolls sideways.
+     Sized against a real iPhone, where the host bar and the Safari
+     address bar leave only about 700px visible: no search title, one
+     short row of examples, a result strip of a few lines and one row
+     of staff controls, so the input, the result and the whole grand
+     staff with its caption share the first screen. Desktop rules
+     above this block are untouched. */
+  @media (max-width:640px){
+    main{
+      padding:8px max(10px, env(safe-area-inset-right, 0px)) 36px max(10px, env(safe-area-inset-left, 0px));
+    }
+    button, summary, input{touch-action:manipulation; -webkit-tap-highlight-color:transparent}
+
+    /* search: no title (the host bar already names the page), one
+       input row, and a single short row of examples — the full set
+       wrapped to three rows and ate a third of a real iPhone screen.
+       The chords dropped here are all still one tap away in the
+       quick picker and the jazz strip below the staves. */
+    .search-panel{padding:10px 10px 9px; border-radius:16px}
+    .search-head{display:none}
+    .search-row{flex-wrap:nowrap; gap:8px}
+    .search-box{flex:1 1 auto; padding:2px 6px 2px 12px}
+    #chordInput{font-size:21px; min-height:46px}
+    #chordInput::placeholder{font-size:17px}
+    .btn-lookup{flex:none; padding:0 16px; min-height:50px; font-size:15px}
+    .examples{gap:5px; margin-top:7px; flex-wrap:nowrap}
+    .examples .cap{display:none}
+    .examples .chip:nth-child(n+7):not(.random){display:none}
+    .chip{min-height:44px; min-width:40px; padding:4px 8px; font-size:14.5px; white-space:nowrap}
+    .chip.random{font-size:13px; margin-left:auto}
+    .random-full{display:none}
+    .random-short{display:inline}
+    .error{font-size:14px; margin-top:8px}
+
+    /* order: result, staves, then the lookup aids */
+    .result-section{display:flex; flex-direction:column}
+    .result-head{order:1}
+    .staff-tools{order:2}
+    .staves{order:3}
+    #chordNote{order:4}   /* alt/dim notes read after the notes, not before */
+    .picker{order:5}
+    .jazz-panel{order:6}
+    .keys-card{order:7}
+    .below{order:8}
+    .jazz-more-below{order:9}
+    .supported{order:10}
+
+    /* result strip in a few lines: name, description, the formula
+       on one line, then the notes themselves as the playable pills
+       (so the separate "các nốt" list and the degree on each pill —
+       both already in the formula, the staff and the table below —
+       are not repeated here) */
+    .result-head{margin-top:7px; padding:8px 12px 9px; gap:5px 12px; border-radius:16px}
+    .result-main{flex:1 1 100%}
+    .result-title{gap:1px 10px}
+    .symbol{font-size:26px}
+    .vn-name{font-size:13.5px}
+    .equivalence{font-size:13.5px}
+    .desc{font-size:12.5px; line-height:1.38; margin-top:2px}
+    .formula-box{width:100%; margin-left:0; gap:2px 16px; padding:3px 10px; border-radius:9px}
+    .formula-item{flex-direction:row; align-items:baseline; gap:8px; min-width:0}
+    .formula-item:last-child{display:none}
+    .formula-box .k{font-size:10px; white-space:nowrap}
+    .formula-box .v{white-space:normal; font-size:15.5px; line-height:1.3}
+    .notes-row{margin-top:0}
+    .pills{gap:5px}
+    .pill{min-height:42px; min-width:44px; justify-content:center; padding:3px 10px}
+    .pill .n{font-size:16.5px}
+    .pill .d{display:none}
+    .pills-cap{display:none}
+    .chord-note{font-size:13px}
+    .alt-controls{gap:10px 20px}
+
+    /* staff controls on one low row: the heading goes (the cards
+       name their clefs), the inversion buttons sit left and the
+       note-name toggle right, even for a four-inversion chord */
+    .staff-tools{margin:7px 0 6px; max-width:none; gap:6px 8px; flex-wrap:nowrap}
+    .staff-tools h2{display:none}
+    #inversionWrap{order:1; gap:6px; flex-wrap:nowrap; min-width:0}
+    #inversionWrap .ctl-label{
+      position:absolute; width:1px; height:1px; overflow:hidden;
+      clip:rect(0 0 0 0); white-space:nowrap;
+    }
+    .segmented{flex-wrap:nowrap}
+    .segmented button{min-height:42px; padding:5px 9px; font-size:13.5px; white-space:nowrap}
+    .toggle-names{order:2; margin-left:auto; flex:none; min-height:42px; padding:5px 10px; font-size:13px; gap:7px}
+    .toggle-full{display:none}
+    .toggle-short{display:inline}
+    .inversion-note{font-size:12.5px; line-height:1.35}
+
+    /* one piano grand staff instead of two cards: khoá Sol above
+       khoá Fa, brace and barlines joining them (see grandStaffSVG).
+       Both hands keep their own Rải/Chập buttons, but as one thin
+       row of small buttons rather than two card headers. */
+    .staves{grid-template-columns:1fr; gap:10px; max-width:none; margin:0}
+    .staff-card{border-radius:16px}
+    .staves .staff-card:not(.grand-card){display:none}
+    .grand-card{display:block}
+    .grand-plays{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:8px; padding:6px 10px 0;
+    }
+    .grand-play-group{display:flex; align-items:center; gap:5px}
+    .grand-play-name{font-size:13.5px; font-weight:700; white-space:nowrap}
+    .grand-play-name.right{color:#a8323a}
+    .grand-play-name.left{color:#1e6b66}
+    .grand-plays .mini-play{min-height:44px; padding:5px 10px; font-size:13.5px; border-radius:11px; gap:4px}
+    .grand-svg{display:block; width:100%; max-width:360px; height:auto; margin:0 auto}
+    .grand-svg .staff-line{stroke-width:1.1}
+    .grand-svg .ledger{stroke-width:1.2}
+    .grand-svg .notehead{stroke-width:3}
+    .grand-svg .note-label{font-size:15px}
+    .grand-svg .label-leader{stroke-width:1}
+    .grand-svg .brace{fill:none; stroke:#1b1e24; stroke-width:3; stroke-linecap:round}
+    .staff-foot{font-size:12.5px; padding:0 12px 8px}
+    .grand-foot{line-height:1.5; padding-bottom:9px}
+
+    /* lookup aids below the staves, wrapping cleanly */
+    .picker{margin-top:12px}
+    .picker summary{min-height:50px; padding:8px 13px; font-size:14.5px}
+    .picker-body{padding:0 13px 15px}
+    .picker-label{margin:14px 0 8px}
+    .pick{min-height:44px; padding:7px 13px}
+    .pick.root{min-width:52px}
+    .jazz-panel{display:block; padding:10px 12px 12px; margin-top:10px}
+    .jazz-head{margin-bottom:8px}
+    .jazz-head h2{font-size:16.5px}
+    .jazz-grid{gap:6px}
+    .jazz-sym{min-height:44px; padding:5px 12px; font-size:15.5px}
+    .jazz-explain{grid-template-columns:1fr}
+    .jazz-more summary{min-height:44px; font-size:13.5px}
+
+    /* keyboard: one strip per hand, so even C13 keeps readable
+       keys and note names instead of three octaves in 360px */
+    .keys-card{padding:11px 12px 10px; margin-top:10px}
+    .keys-combined{display:none}
+    .keys-split{display:block}
+    .keys-hand{margin:0}
+    .keys-hand + .keys-hand{margin-top:12px}
+    .keys-hand figcaption{
+      display:flex; align-items:center; gap:7px;
+      font-size:13px; font-weight:700; color:var(--muted); margin-bottom:5px;
+    }
+    .keys-hand figcaption i{width:9px; height:9px; border-radius:2.5px; display:inline-block}
+    .key-label{font-size:19px}
+    .legend{margin-left:0}
+
+    /* analysis + fingering */
+    .below{gap:12px; margin-top:12px}
+    .card{padding:16px 14px; border-radius:16px}
+    .card h3{font-size:19px}
+    table{font-size:13.5px}
+    th{font-size:10.5px; padding:5px 7px 7px 0}
+    td{padding:9px 7px 9px 0}
+    td.note-cell{font-size:19px}
+    td .vn{display:none}
+    .finger-row .who{min-width:70px}
+    .supported{font-size:13px; margin-top:20px}
+  }
+
+  @media (max-width:372px){
+    /* one example fewer, so the row still fits a 360px Android */
+    .examples .chip:nth-child(5){display:none}
+    .segmented button{padding:5px 8px}
+    .grand-plays{gap:6px; padding:6px 8px 0}
+    .grand-play-group{gap:4px}
+    .grand-plays .mini-play{padding:5px 8px; font-size:13px}
+  }
+
+  /* ---------- Phones held sideways ----------
+     Width is back, height is not: the two staves sit side by side
+     again, controls keep thumb size, and the combined keyboard
+     returns. Capped by height so no desktop window ever sees this. */
+  @media (orientation:landscape) and (max-height:500px) and (min-width:560px){
+    main{
+      padding:8px max(14px, env(safe-area-inset-right, 0px)) 28px max(14px, env(safe-area-inset-left, 0px));
+    }
+    button, summary, input{touch-action:manipulation; -webkit-tap-highlight-color:transparent}
+    .search-panel .lede{display:none}
+    .search-head{margin-bottom:6px}
+    #chordInput{min-height:46px}
+    .btn-lookup{min-height:52px}
+    .chip{min-height:44px; padding:4px 12px}
+    .pill{min-height:44px}
+    .picker summary{min-height:48px}
+    .pick{min-height:44px}
+    .jazz-sym{min-height:44px}
+    .segmented button{min-height:44px}
+    .toggle-names{min-height:44px}
+    .mini-play{min-height:44px; padding:6px 14px}
+    .jazz-more summary{min-height:44px}
+    /* undo the portrait stacking/reordering if width is still small:
+       sideways there is width but no height, so the two side-by-side
+       cards return instead of the tall grand staff */
+    .result-section{display:block}
+    .staves{grid-template-columns:1fr 1fr; max-width:880px; margin:0 auto}
+    .staves .staff-card:not(.grand-card){display:block}
+    .grand-card{display:none}
+    .staff-svg{max-width:380px}
+    .keys-combined{display:block}
+    .keys-split{display:none}
+    .key-label{font-size:15.5px}
+    .jazz-panel{display:flex}
+    .jazz-head{margin-bottom:0}
+    .staff-tools h2{width:auto}
+    .staff-head .sub{display:none}
+  }
+  /* ---------- iPad and other touch tablets ----------
+     A tablet is recognised by how it is touched, never by width
+     alone: an iPad in portrait is about as wide as the computer
+     panel QQ approved the desktop layout in, so a width query would
+     drag that panel into this layout. The primary pointer being
+     coarse with no hover is true of an iPad held in the hand and
+     false of a computer with a mouse or trackpad, touchscreen
+     laptops included (their primary pointer stays fine). The width
+     and height floors keep phones out in both orientations — a
+     portrait phone is at most 640px wide, a sideways phone at most
+     500px tall — so the desktop and iPhone layouts above are
+     untouched. An iPad with a mouse or trackpad attached reports a
+     fine pointer and simply gets the desktop layout, which suits
+     that way of using it.
+
+     Portrait keeps the order QQ settled on the computer (input,
+     result, closed quick picker, jazz strip, staff) and shows one
+     piano grand staff like the phone, but drawn at computer size:
+     a 580px grand staff has a staff space of about 20px, against
+     about 12px on an iPhone, so a student beside the piano reads it
+     comfortably. Landscape has width but no height, so there the
+     two clefs sit side by side as on the computer: that is far
+     shorter than a grand staff, which is what lets the notes stay
+     large instead of being shrunk to fit. Where a shorter tablet
+     would still overflow, the staff width follows the visible
+     height (svh, so browser bars are already excluded) with a
+     floor, rather than the chrome being squeezed further. */
+  @media (pointer: coarse) and (hover: none) and (min-width:641px) and (min-height:501px){
+    main{
+      padding:10px max(16px, env(safe-area-inset-right, 0px)) 36px max(16px, env(safe-area-inset-left, 0px));
+    }
+    button, summary, input{touch-action:manipulation; -webkit-tap-highlight-color:transparent}
+
+    /* every control a finger target; the input stays far over 16px
+       so Safari never zooms the page on focus (autocorrect and
+       autocapitalise are already off in the markup, and the audio
+       context already wakes on the first pointerdown) */
+    #chordInput{font-size:23px; min-height:50px}
+    .btn-lookup{min-height:54px; padding:0 24px}
+    .chip{min-height:44px; padding:4px 10px; font-size:14.5px; white-space:nowrap}
+    .examples .cap{display:none}
+    .random-full{display:none}
+    .random-short{display:inline}
+    .pill{min-height:44px; padding:4px 13px}
+    .pills-cap{display:none}
+    .picker summary{min-height:48px; padding:6px 14px}
+    .pick{min-height:46px; padding:8px 15px}
+    .jazz-sym{min-height:44px; padding:4px 8px; font-size:14.5px}
+    .segmented button{min-height:44px; padding:6px 14px}
+    .toggle-names{min-height:44px; padding:6px 13px}
+    .mini-play{min-height:44px; padding:6px 13px; font-size:13.5px}
+    .jazz-more summary{min-height:44px}
+
+    /* the tablet has room for what the narrower queries dropped */
+    .formula-box{margin-left:auto}
+    .staff-head .sub{display:inline}
+    .picker summary .hint{display:inline}
+    .below{grid-template-columns:1.35fr 1fr}
+    .jazz-explain{grid-template-columns:1fr 1fr}
+    .result-head{margin-top:7px; padding:9px 15px 10px}
+    .symbol{font-size:30px}
+    .desc{font-size:13px}
+    .picker{margin-top:7px}
+    .jazz-panel{margin-top:7px; padding:6px 12px}
+    .jazz-grid{gap:4px}
+    .staff-tools{margin:7px auto 6px}
+    .keys-card{margin-top:10px}
+  }
+
+  /* iPad portrait: one piano grand staff at computer size */
+  @media (pointer: coarse) and (hover: none) and (min-width:641px) and (min-height:501px) and (orientation: portrait){
+    main{max-width:940px}
+    .search-panel{padding:11px 16px 10px}
+    .search-head{margin:0 0 6px; gap:2px 12px}
+    .search-panel h1{font-size:21px}
+    .search-panel .lede{font-size:12.5px}
+    .examples{gap:5px; margin-top:7px}
+    /* one example fewer so the row stays a single row; it is still
+       in the quick picker right below */
+    .examples .chip:nth-child(13){display:none}
+    .result-main{flex:1 1 360px}
+    .staff-tools{max-width:none}
+    .staves{grid-template-columns:1fr; max-width:none; margin:0}
+    .staves .staff-card:not(.grand-card){display:none}
+    .grand-card{display:block}
+    .grand-plays{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:10px; padding:8px 14px 0;
+    }
+    .grand-play-group{display:flex; align-items:center; gap:7px}
+    .grand-play-name{font-size:15px; font-weight:700; white-space:nowrap}
+    .grand-play-name::before{content:"Khoá "}
+    .grand-play-name.right{color:#a8323a}
+    .grand-play-name.left{color:#1e6b66}
+    .grand-svg{
+      display:block; height:auto; margin:0 auto;
+      width:min(580px, 100%);
+      width:min(580px, 100%, max(450px, calc((100svh - 665px) * 1.61)));
+    }
+    /* strokes are in the drawing's own units, so they thin as the
+       drawing grows and land at the same weight as the computer */
+    .grand-svg .staff-line{stroke-width:.8}
+    .grand-svg .ledger{stroke-width:.95}
+    .grand-svg .notehead{stroke-width:2.6}
+    .grand-svg .note-label{font-size:12.5px}
+    .grand-svg .label-leader{stroke-width:.7}
+    .grand-svg .brace{fill:none; stroke:#1b1e24; stroke-width:2; stroke-linecap:round}
+    .grand-foot{text-align:center; font-size:13.5px; line-height:1.55; padding:2px 14px 10px}
+  }
+  @media (pointer: coarse) and (hover: none) and (min-width:641px) and (max-width:810px) and (min-height:501px) and (orientation: portrait){
+    /* iPad mini and the older 768px iPads: one example fewer again */
+    .examples .chip:nth-child(12){display:none}
+    .below{grid-template-columns:1.25fr 1fr; gap:12px}
+    .card{padding:17px 16px}
+    table{font-size:13.5px}
+  }
+
+  /* iPad landscape: height is the scarce thing, so the title moves
+     beside the form instead of above it and the two clefs sit side
+     by side, which keeps the notes large on a short screen */
+  @media (pointer: coarse) and (hover: none) and (min-width:641px) and (min-height:501px) and (orientation: landscape){
+    main{max-width:1180px; padding-top:8px}
+    .search-panel{
+      display:grid; grid-template-columns:185px 1fr; gap:6px 18px;
+      align-items:center; padding:10px 16px;
+    }
+    .search-head{display:block; margin:0}
+    .search-panel h1{font-size:23px; line-height:1.2; white-space:normal}
+    .search-panel .lede{font-size:12px; line-height:1.45; margin-top:6px}
+    .examples{gap:5px; margin-top:7px}
+    .error{margin-top:8px}
+    .result-main{flex:1 1 440px}
+    /* the closed picker and the jazz strip share one row, which is
+       where the height for a full-size staff comes from; opening
+       the picker gives it the whole width again */
+    .result-section{
+      display:grid; grid-template-columns:264px minmax(0, 1fr);
+      gap:0 10px; align-items:start;
+    }
+    .result-head, #chordNote, .staff-tools, .staves, .keys-card,
+    .below, .jazz-more-below, .supported{grid-column:1 / -1}
+    .picker{grid-column:1}
+    .picker summary{font-size:13.5px; line-height:1.35}
+    .picker summary .hint{display:none}
+    .picker[open]{grid-column:1 / -1}
+    .picker[open] ~ .jazz-panel{grid-column:1 / -1}
+    .jazz-panel{grid-column:2; gap:7px; padding:6px 10px}
+    /* the title gives up its width so even a long root (E♭) keeps
+       every symbol, N.C. and % included, on one row; the region
+       keeps its accessible label */
+    .jazz-head{display:none}
+    .jazz-sym{padding:4px 6px; font-size:14px}
+    .jazz-grid{gap:3px}
+    .staff-tools{width:100%; max-width:980px}
+    .staves{grid-template-columns:1fr 1fr; width:100%; max-width:980px; margin:0 auto}
+    .staves .staff-card:not(.grand-card){display:block}
+    .grand-card{display:none}
+    .staff-head{padding:6px 12px 0}
+    .staff-svg{
+      max-width:370px;
+      width:min(370px, 100%);
+      width:min(370px, 100%, max(290px, calc((100svh - 495px) * 2.02)));
+    }
+    .staff-foot{padding:1px 12px 7px}
+    .below{grid-template-columns:1.55fr 1fr}
+  }
+  @media (pointer: coarse) and (hover: none) and (min-width:641px) and (max-width:1080px) and (min-height:501px) and (orientation: landscape){
+    /* a 1024px iPad sideways: the jazz title gives up its width so
+       the symbols keep to one row (the region keeps its label) */
+    .jazz-head{display:none}
+    .result-section{grid-template-columns:240px minmax(0, 1fr)}
+    .search-panel{grid-template-columns:165px 1fr}
+    .examples .chip:nth-child(13){display:none}
+  }
+
+  /* ---------- Rotation, decided from the real frame ----------
+     QQ's iPad lost khoá Fa on rotating to landscape. Nothing in the
+     page listened for a rotation: the layout rested entirely on the
+     media queries above, whose 501px height floor was measured
+     against a bare tablet screen. On the real machine the page runs
+     in a frame under Safari's toolbar and tabs and the host's own
+     bars — about 245px of chrome in QQ's screenshot — so the frame
+     left in landscape is far shorter than the screen, the tablet
+     landscape query can fail to apply, and the tall portrait grand
+     staff stays on a short screen with khoá Fa below the fold.
+     So JavaScript now measures the actual frame on every resize and
+     rotation (see syncLayout) and stamps the mode on <html>; these
+     rules, coming last, win over whichever media query happens to
+     match. Portrait is exactly the layout QQ approved — this only
+     guarantees it is the one shown — and landscape is the two clefs
+     side by side, compact enough that both staves, captions
+     included, fit the frame a real iPad actually leaves. */
+  html.touch-tablet-portrait .staves{grid-template-columns:1fr; max-width:none; margin:0}
+  html.touch-tablet-portrait .staves .staff-card:not(.grand-card){display:none}
+  html.touch-tablet-portrait .grand-card{display:block}
+
+  html.touch-tablet-landscape main{max-width:1180px; padding-top:6px}
+  html.touch-tablet-landscape .search-panel{
+    display:grid; grid-template-columns:170px minmax(0, 1fr); gap:4px 16px;
+    align-items:center; padding:8px 14px;
+  }
+  html.touch-tablet-landscape .search-head{display:block; margin:0}
+  html.touch-tablet-landscape .search-panel h1{font-size:20px; line-height:1.2; white-space:normal}
+  /* the examples line is what made this panel taller than the form
+     beside it; the chords themselves are in the row below the input */
+  html.touch-tablet-landscape .search-panel .lede{display:none}
+  html.touch-tablet-landscape .examples{gap:5px; margin-top:6px}
+  html.touch-tablet-landscape .result-head{margin-top:6px; padding:7px 14px 8px}
+  html.touch-tablet-landscape .result-main{flex:1 1 440px}
+  html.touch-tablet-landscape .result-section{
+    display:grid; grid-template-columns:230px minmax(0, 1fr);
+    gap:0 10px; align-items:start;
+  }
+  html.touch-tablet-landscape .result-head,
+  html.touch-tablet-landscape #chordNote,
+  html.touch-tablet-landscape .staff-tools,
+  html.touch-tablet-landscape .staves,
+  html.touch-tablet-landscape .keys-card,
+  html.touch-tablet-landscape .below,
+  html.touch-tablet-landscape .jazz-more-below,
+  html.touch-tablet-landscape .supported{grid-column:1 / -1}
+  html.touch-tablet-landscape .picker{grid-column:1; margin-top:6px}
+  html.touch-tablet-landscape .picker summary{font-size:13.5px; line-height:1.35}
+  html.touch-tablet-landscape .picker summary .hint{display:none}
+  html.touch-tablet-landscape .picker[open]{grid-column:1 / -1}
+  html.touch-tablet-landscape .picker[open] ~ .jazz-panel{grid-column:1 / -1}
+  html.touch-tablet-landscape .jazz-panel{
+    grid-column:2; display:flex; gap:7px; padding:5px 10px; margin-top:6px;
+  }
+  html.touch-tablet-landscape .jazz-head{display:none}
+  html.touch-tablet-landscape .jazz-sym{padding:4px 5px; font-size:13.5px}
+  html.touch-tablet-landscape .jazz-grid{gap:3px}
+  html.touch-tablet-landscape .staff-tools{width:100%; max-width:980px; margin:6px auto 5px}
+  /* both clefs, always: the grand staff never survives a rotation
+     into landscape, and neither card can be left hidden */
+  html.touch-tablet-landscape .staves{
+    grid-template-columns:1fr 1fr; width:100%; max-width:980px; margin:0 auto;
+  }
+  html.touch-tablet-landscape .staves .staff-card:not(.grand-card){display:block}
+  html.touch-tablet-landscape .grand-card{display:none}
+  html.touch-tablet-landscape .staff-head{padding:5px 12px 0}
+  html.touch-tablet-landscape .staff-svg{
+    max-width:370px;
+    width:min(370px, 100%);
+    width:min(370px, 100%, max(240px, calc((100svh - 425px) * 2.1)));
+  }
+  html.touch-tablet-landscape .staff-foot{padding:1px 12px 7px}
+  html.touch-tablet-landscape .below{grid-template-columns:1.55fr 1fr}
+
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important}
+  }
+  @media print{
+    .search-panel,.picker,.jazz-panel,.jazz-more-below,.staff-tools .segmented,.toggle-names,.staff-plays,.grand-plays,.supported,.alt-controls{display:none !important}
+    body{background:#fff}
+    .card,.keys-card,.staff-card{box-shadow:none}
+  }
+</style>
+</head>
+<body>
+<main>
+
+  <section class="search-panel" aria-label="Tra cứu hợp âm">
+    <div class="search-head">
+      <h1>Nhập hợp âm cần tra</h1>
+      <p class="lede">Ví dụ <b>Cm7</b>, <b>F♯maj7</b>, <b>B♭7</b>, jazz <b>C△7</b>, <b>Cø7</b> — hoặc tiếng Việt <b>Đô thứ 7</b>.</p>
+    </div>
+    <form id="searchForm" autocomplete="off">
+      <div class="search-row">
+        <div class="search-box">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+          <label class="sr-only" for="chordInput">Ký hiệu hợp âm</label>
+          <input id="chordInput" value="Cm7" list="chordSuggestions" spellcheck="false"
+                 autocapitalize="off" autocorrect="off" autocomplete="off"
+                 placeholder="Ví dụ: Cm7" enterkeyhint="search" />
+          <datalist id="chordSuggestions"></datalist>
+        </div>
+        <button class="btn-lookup" type="submit">Tra cứu</button>
+      </div>
+      <p class="error" id="errorBox" role="alert" hidden></p>
+      <div class="examples" id="examples">
+        <span class="cap">Thử nhanh:</span>
+      </div>
+    </form>
+  </section>
+
+  <section class="result-section" aria-label="Kết quả">
+    <div class="result-head">
+      <div class="result-main">
+        <div class="result-title">
+          <div class="symbol" id="symbol">Cm7</div>
+          <div class="vn-name" id="vnName"></div>
+          <div class="equivalence" id="equivalence"></div>
+        </div>
+        <p class="desc" id="desc"></p>
+      </div>
+      <div class="formula-box">
+        <div class="formula-item">
+          <span class="k">Công thức</span>
+          <span class="v" id="formula"></span>
+        </div>
+        <div class="formula-item">
+          <span class="k">Các nốt</span>
+          <span class="v" id="noteNames"></span>
+        </div>
+      </div>
+      <div class="notes-row">
+        <div class="pills" id="pills"></div>
+        <p class="pills-cap">Bấm vào từng nốt để nghe riêng nốt đó.</p>
+      </div>
+    </div>
+
+    <div id="chordNote"></div>
+
+    <details class="picker" id="picker">
+      <summary>
+        Chọn nhanh theo nốt gốc và loại hợp âm
+        <span class="hint">cho học sinh chưa quen ký hiệu</span>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg>
+      </summary>
+      <div class="picker-body">
+        <p class="picker-label">NỐT GỐC</p>
+        <div class="pick-row" id="rootPicker"></div>
+        <p class="picker-label">LOẠI HỢP ÂM</p>
+        <div class="pick-row" id="qualityPicker"></div>
+      </div>
+    </details>
+
+    <section class="jazz-panel" aria-label="Bảng ký hiệu jazz">
+      <div class="jazz-head">
+        <h2>Ký hiệu jazz</h2>
+        <p id="jazzRoot"></p>
+      </div>
+      <div class="jazz-grid" id="jazzGrid"></div>
+    </section>
+
+    <div class="staff-tools">
+      <h2>Trên khuông nhạc</h2>
+      <div id="inversionWrap">
+        <div class="ctl-label" id="invLabel">Thế tay</div>
+        <div class="segmented" role="group" aria-labelledby="invLabel" id="inversionCtl"></div>
+      </div>
+      <button type="button" class="toggle-names" id="toggleNames" aria-pressed="true">
+        <span class="dot"></span><span class="toggle-full">Tên nốt trên khuông</span><span class="toggle-short">Tên nốt</span>
+      </button>
+    </div>
+
+    <div class="staves">
+      <article class="staff-card">
+        <div class="staff-head">
+          <span class="hand-tag right"></span>
+          <h3>Khoá Sol</h3><span class="sub">tay phải</span>
+          <div class="staff-plays">
+            <button type="button" class="mini-play" data-staff-play="right:arpeggio">▶ Rải</button>
+            <button type="button" class="mini-play" data-staff-play="right:block">▶ Chập</button>
+          </div>
+        </div>
+        <div id="staffRight"></div>
+        <p class="staff-foot" id="footRight"></p>
+      </article>
+      <article class="staff-card">
+        <div class="staff-head">
+          <span class="hand-tag left"></span>
+          <h3>Khoá Fa</h3><span class="sub">tay trái</span>
+          <div class="staff-plays">
+            <button type="button" class="mini-play" data-staff-play="left:arpeggio">▶ Rải</button>
+            <button type="button" class="mini-play" data-staff-play="left:block">▶ Chập</button>
+          </div>
+        </div>
+        <div id="staffLeft"></div>
+        <p class="staff-foot" id="footLeft"></p>
+      </article>
+      <!-- Portrait phones only (CSS): one piano grand staff. -->
+      <article class="staff-card grand-card">
+        <div class="grand-plays">
+          <span class="grand-play-group">
+            <span class="grand-play-name right">Sol</span>
+            <button type="button" class="mini-play" data-staff-play="right:arpeggio" aria-label="Nghe rải tay phải, khoá Sol">▶ Rải</button>
+            <button type="button" class="mini-play" data-staff-play="right:block" aria-label="Nghe chập tay phải, khoá Sol">▶ Chập</button>
+          </span>
+          <span class="grand-play-group">
+            <span class="grand-play-name left">Fa</span>
+            <button type="button" class="mini-play" data-staff-play="left:arpeggio" aria-label="Nghe rải tay trái, khoá Fa">▶ Rải</button>
+            <button type="button" class="mini-play" data-staff-play="left:block" aria-label="Nghe chập tay trái, khoá Fa">▶ Chập</button>
+          </span>
+        </div>
+        <div id="staffGrand"></div>
+        <p class="staff-foot grand-foot" id="footGrand"></p>
+      </article>
+    </div>
+
+    <div class="keys-card">
+      <div class="keys-head">
+        <h3 id="keysTitle">Phím đàn</h3>
+        <div class="legend" id="keysLegend"></div>
+      </div>
+      <div id="keyboard"></div>
+    </div>
+
+    <div class="below">
+      <div class="card">
+        <h3>Từng nốt trong hợp âm</h3>
+        <div id="analysis"></div>
+      </div>
+      <div class="card">
+        <h3>Gợi ý ngón tay</h3>
+        <div id="fingering"></div>
+      </div>
+    </div>
+
+    <details class="jazz-more jazz-more-below">
+      <summary>
+        Giải thích từng ký hiệu jazz
+        <svg class="chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg>
+      </summary>
+      <div class="jazz-explain" id="jazzExplain"></div>
+      <p class="jazz-foot">
+        <b>△ đứng một mình</b> (như <code>C△</code>) được hiểu theo thói quen jazz là <code>Cmaj7</code>, dù có người dùng △ chỉ để chỉ hợp âm trưởng thường.
+        Gõ tay cũng được các cách viết khác: <code>M7</code> và <code>ma7</code> là maj7, <code>mi</code>/<code>min</code> là thứ,
+        <code>Co7</code> thay cho C°7, <code>sus2</code>, <code>add9</code>, <code>omit3</code>,
+        và nốt biến đổi viết thường như <code>C7(b9)</code>, <code>C7(#11)</code>, <code>C7(b13)</code>.
+      </p>
+    </details>
+
+    <p class="supported" id="supported"></p>
+  </section>
+</main>
+
+<script>
+"use strict";
+/* =====================================================================
+   Chord theory — pure logic.
+   Notes are spelled by letter first (C minor 7 is C–E♭–G–B♭, never
+   C–D♯–G–A♯), so the staff always reads correctly.
+   ===================================================================== */
+var LETTERS = ["C","D","E","F","G","A","B"];
+var LETTER_VN = ["Đô","Rê","Mi","Fa","Sol","La","Si"];
+var BASE_SEMI = [0,2,4,5,7,9,11];            /* C D E F G A B */
+var DEGREE_BASE = {1:0, 2:2, 3:4, 4:5, 5:7, 6:9, 7:11};
+
+/* intervals: [degree, semitones from root] */
+var QUALITIES = {
+  "major": {suffix:"",      ascii:"",      pick:"Trưởng",      vn:"trưởng",
+    desc:"Ba nốt gốc – 3 – 5. Màu sáng, ổn định, là nền của hầu hết bài hát.",
+    intervals:[[1,0],[3,4],[5,7]]},
+  "minor": {suffix:"m",     ascii:"m",     pick:"Thứ (m)",     vn:"thứ",
+    desc:"Bậc 3 giáng xuống nửa cung, tạo màu thứ — trầm và mềm hơn hợp âm trưởng.",
+    intervals:[[1,0],[3,3],[5,7]]},
+  "7":     {suffix:"7",     ascii:"7",     pick:"7",           vn:"bảy át",
+    desc:"Hợp âm trưởng thêm bậc ♭7. Nghe căng, luôn muốn kéo về hợp âm chủ.",
+    intervals:[[1,0],[3,4],[5,7],[7,10]]},
+  "maj7":  {suffix:"maj7",  ascii:"maj7",  pick:"maj7",        vn:"trưởng bảy",
+    desc:"Hợp âm trưởng thêm bậc 7 trưởng — sáng, trong và hơi lơ lửng.",
+    intervals:[[1,0],[3,4],[5,7],[7,11]]},
+  "m7":    {suffix:"m7",    ascii:"m7",    pick:"m7",          vn:"thứ bảy",
+    desc:"Hợp âm thứ thêm bậc ♭7 — êm và mượt, rất thường gặp trong pop và jazz.",
+    intervals:[[1,0],[3,3],[5,7],[7,10]]},
+  "dim":   {suffix:"dim",   ascii:"dim",   pick:"dim",         vn:"giảm",
+    desc:"Hai quãng 3 thứ chồng lên nhau, nghe căng và không ổn định.",
+    intervals:[[1,0],[3,3],[5,6]]},
+  "aug":   {suffix:"aug",   ascii:"aug",   pick:"aug",         vn:"tăng",
+    desc:"Bậc 5 thăng lên nửa cung, màu lơ lửng, khó đoán sẽ đi về đâu.",
+    intervals:[[1,0],[3,4],[5,8]]},
+  "sus2":  {suffix:"sus2",  ascii:"sus2",  pick:"sus2",        vn:"treo 2",
+    desc:"Bậc 2 thay cho bậc 3, nên chưa rõ trưởng hay thứ — nghe thoáng và mở.",
+    intervals:[[1,0],[2,2],[5,7]]},
+  "sus4":  {suffix:"sus4",  ascii:"sus4",  pick:"sus4",        vn:"treo 4",
+    desc:"Bậc 4 thay cho bậc 3, thường muốn giải quyết xuống bậc 3 ngay sau đó.",
+    intervals:[[1,0],[4,5],[5,7]]},
+  "6":     {suffix:"6",     ascii:"6",     pick:"6",           vn:"trưởng 6",
+    desc:"Hợp âm trưởng thêm bậc 6, ấm và hơi hoài cổ.",
+    intervals:[[1,0],[3,4],[5,7],[6,9]]},
+  "m6":    {suffix:"m6",    ascii:"m6",    pick:"m6",          vn:"thứ 6",
+    desc:"Hợp âm thứ nhưng bậc 6 trưởng, màu buồn mà vẫn có nét sáng.",
+    intervals:[[1,0],[3,3],[5,7],[6,9]]},
+  "add9":  {suffix:"add9",  ascii:"add9",  pick:"add9",        vn:"trưởng thêm 9",
+    desc:"Hợp âm trưởng thêm bậc 9, không có bậc 7 — trong trẻo, hay gặp trong ballad.",
+    intervals:[[1,0],[3,4],[5,7],[9,14]]},
+  "madd9": {suffix:"m(add9)", ascii:"madd9", pick:"m(add9)",   vn:"thứ thêm 9",
+    desc:"Hợp âm thứ thêm bậc 9, không có bậc 7.",
+    intervals:[[1,0],[3,3],[5,7],[9,14]]},
+  "9":     {suffix:"9",     ascii:"9",     pick:"9",           vn:"chín át",
+    desc:"Hợp âm bảy át chồng thêm bậc 9 — dày và nhiều màu jazz.",
+    intervals:[[1,0],[3,4],[5,7],[7,10],[9,14]]},
+  "maj9":  {suffix:"maj9",  ascii:"maj9",  pick:"maj9",        vn:"trưởng chín",
+    desc:"Trưởng bảy thêm bậc 9, sáng và rộng.",
+    intervals:[[1,0],[3,4],[5,7],[7,11],[9,14]]},
+  "m9":    {suffix:"m9",    ascii:"m9",    pick:"m9",          vn:"thứ chín",
+    desc:"Thứ bảy thêm bậc 9, êm và sâu.",
+    intervals:[[1,0],[3,3],[5,7],[7,10],[9,14]]},
+  "dim7":  {suffix:"dim7",  ascii:"dim7",  pick:"dim7",        vn:"giảm bảy",
+    desc:"Bốn nốt cách nhau đều quãng 3 thứ — căng nhất trong các hợp âm thường gặp.",
+    intervals:[[1,0],[3,3],[5,6],[7,9]]},
+  "m7b5":  {suffix:"m7♭5",  ascii:"m7b5",  pick:"m7♭5",        vn:"nửa giảm",
+    desc:"Thứ bảy nhưng bậc 5 giáng, còn viết là ø7. Hay đứng trước hợp âm bảy át.",
+    intervals:[[1,0],[3,3],[5,6],[7,10]]},
+  "mmaj7": {suffix:"m(maj7)", ascii:"mMaj7", pick:"m(maj7)",   vn:"thứ – trưởng bảy",
+    desc:"Hợp âm thứ nhưng bậc 7 trưởng, màu hồi hộp rất đặc trưng.",
+    intervals:[[1,0],[3,3],[5,7],[7,11]]},
+  "7sus4": {suffix:"7sus4", ascii:"7sus4", pick:"7sus4",       vn:"bảy treo 4",
+    desc:"Bảy át nhưng bậc 4 thay bậc 3, chờ được giải quyết.",
+    intervals:[[1,0],[4,5],[5,7],[7,10]]},
+  "5":     {suffix:"5",     ascii:"5",     pick:"5",           vn:"5",
+    desc:"Chỉ nốt gốc và quãng 5 đúng, không có bậc 3 nên chưa rõ trưởng hay thứ.",
+    intervals:[[1,0],[5,7]]},
+  "add2":  {suffix:"add2",  ascii:"add2",  pick:"add2",        vn:"trưởng thêm 2",
+    desc:"Hợp âm trưởng thêm bậc 2 ngay trong cùng quãng tám.",
+    intervals:[[1,0],[2,2],[3,4],[5,7]]},
+  "7b5":   {suffix:"7♭5",   ascii:"7b5",   pick:"7♭5",         vn:"bảy giáng 5",
+    desc:"Bảy át với bậc 5 giáng, màu jazz lạ tai.",
+    intervals:[[1,0],[3,4],[5,6],[7,10]]},
+  "7#5":   {suffix:"7♯5",   ascii:"7#5",   pick:"7♯5",         vn:"bảy thăng 5",
+    desc:"Bảy át với bậc 5 thăng.",
+    intervals:[[1,0],[3,4],[5,8],[7,10]]},
+  "7b9":   {suffix:"7♭9",   ascii:"7b9",   pick:"7♭9",         vn:"bảy giáng 9",
+    desc:"Bảy át thêm bậc ♭9, căng và tối.",
+    intervals:[[1,0],[3,4],[5,7],[7,10],[9,13]]},
+  "7#9":   {suffix:"7♯9",   ascii:"7#9",   pick:"7♯9",         vn:"bảy thăng 9",
+    desc:"Bảy át thêm bậc ♯9 — hợp âm nổi tiếng của Hendrix.",
+    intervals:[[1,0],[3,4],[5,7],[7,10],[9,15]]},
+  "69":    {suffix:"6/9",   ascii:"6/9",   pick:"6/9",         vn:"6/9",
+    desc:"Hợp âm trưởng thêm cả bậc 6 lẫn bậc 9, không có bậc 7.",
+    intervals:[[1,0],[3,4],[5,7],[6,9],[9,14]]},
+  "11":    {suffix:"11",    ascii:"11",    pick:"11",          vn:"mười một",
+    desc:"Bảy át chồng tới bậc 11. Thường bỏ bậc 3 để khỏi chỏi với bậc 11, như thế tay ở đây.",
+    intervals:[[1,0],[5,7],[7,10],[9,14],[11,17]]},
+  "m11":   {suffix:"m11",   ascii:"m11",   pick:"m11",         vn:"thứ mười một",
+    desc:"Thứ bảy chồng thêm bậc 9 và bậc 11.",
+    intervals:[[1,0],[3,3],[5,7],[7,10],[9,14],[11,17]]},
+  "13":    {suffix:"13",    ascii:"13",    pick:"13",          vn:"mười ba",
+    desc:"Bảy át chồng tới bậc 13, thường bỏ bậc 11. Khi chơi thật nên chia cho hai tay.",
+    intervals:[[1,0],[3,4],[5,7],[7,10],[9,14],[13,21]]},
+  "maj13": {suffix:"maj13", ascii:"maj13", pick:"maj13",       vn:"trưởng mười ba",
+    desc:"Trưởng bảy chồng thêm bậc 9 và bậc 13.",
+    intervals:[[1,0],[3,4],[5,7],[7,11],[9,14],[13,21]]}
+};
+
+/* Jazz spellings that need their own note sets: omitted thirds and
+   the altered extensions written in brackets on a lead sheet. */
+Object.assign(QUALITIES, {
+  "no3":     {suffix:"(no3)", ascii:"no3", pick:"no3", vn:"bỏ bậc 3",
+    desc:"Bỏ bậc 3, chỉ giữ nốt gốc và bậc 5 — chưa rõ trưởng hay thứ, để giai điệu hoặc người chơi solo tự quyết định màu.",
+    intervals:[[1,0],[5,7]]},
+  "7no3":    {suffix:"7(no3)", ascii:"7no3", pick:"7(no3)", vn:"bảy bỏ bậc 3",
+    desc:"Bảy át nhưng bỏ bậc 3, chỉ giữ nốt gốc, bậc 5 và bậc ♭7.",
+    intervals:[[1,0],[5,7],[7,10]]},
+  "maj7no3": {suffix:"maj7(no3)", ascii:"maj7no3", pick:"maj7(no3)", vn:"trưởng bảy bỏ bậc 3",
+    desc:"Trưởng bảy nhưng bỏ bậc 3, chỉ giữ nốt gốc, bậc 5 và bậc 7 trưởng.",
+    intervals:[[1,0],[5,7],[7,11]]},
+  "7#11":    {suffix:"7(♯11)", ascii:"7#11", pick:"7(♯11)", vn:"bảy thăng 11",
+    desc:"Bảy át thêm bậc ♯11, màu sáng và lơ lửng rất jazz. Khi xếp thế tay thật, người chơi thường bỏ bớt bậc 5.",
+    intervals:[[1,0],[3,4],[5,7],[7,10],[11,18]]},
+  "maj7#11": {suffix:"maj7(♯11)", ascii:"maj7#11", pick:"maj7(♯11)", vn:"trưởng bảy thăng 11",
+    desc:"Trưởng bảy thêm bậc ♯11 — trong, sáng, hơi mơ màng. Khi xếp thế tay thật, người chơi thường bỏ bớt bậc 5.",
+    intervals:[[1,0],[3,4],[5,7],[7,11],[11,18]]},
+  "9#11":    {suffix:"9(♯11)", ascii:"9#11", pick:"9(♯11)", vn:"chín thăng 11",
+    desc:"Bảy át chồng thêm bậc 9 và bậc ♯11. Khi chơi thật nên chia cho hai tay và có thể bỏ bậc 5.",
+    intervals:[[1,0],[3,4],[5,7],[7,10],[9,14],[11,18]]},
+  "7b13":    {suffix:"7(♭13)", ascii:"7b13", pick:"7(♭13)", vn:"bảy giáng 13",
+    desc:"Bảy át thêm bậc ♭13, tối và căng, hay đứng trước khi về hợp âm chủ thứ. Khi xếp thế tay thật, người chơi thường bỏ bớt bậc 5.",
+    intervals:[[1,0],[3,4],[5,7],[7,10],[13,20]]}
+});
+
+/* 7alt is not one chord but a family: root, 3 and ♭7 stay put while
+   the player picks ♭5 or ♯5 and ♭9 or ♯9. All four choices exist as
+   qualities so the staff, keys and audio follow the choice. */
+var ALT_VARIANTS = {};
+[["b5","♭5",6],["s5","♯5",8]].forEach(function(five){
+  [["b9","♭9",13],["s9","♯9",15]].forEach(function(nine){
+    var key = "alt-" + five[0] + "-" + nine[0];
+    QUALITIES[key] = {
+      suffix:"7alt", ascii:"7alt", pick:"7alt", vn:"bảy biến đổi (alt)",
+      desc:"Hợp âm bảy át bị biến đổi: giữ nốt gốc, bậc 3 và bậc ♭7, còn bậc 5 và bậc 9 thì giáng hoặc thăng tuỳ người chơi. Không có một bộ nốt cố định duy nhất.",
+      intervals:[[1,0],[3,4],[5,five[2]],[7,10],[9,nine[2]]]
+    };
+    ALT_VARIANTS[key] = {five:five[0], nine:nine[0], fiveLabel:five[1], nineLabel:nine[1]};
+  });
+});
+var ALT_DEFAULT = "alt-b5-b9";
+
+/* How a lead sheet writes the same quality, where that differs from
+   the familiar name — shown side by side in the result. */
+var JAZZ_SUFFIX = {
+  "minor":"−", "m6":"−6", "m7":"−7", "m9":"−9", "m11":"−11", "mmaj7":"−△7",
+  "maj7":"△7", "maj9":"△9", "maj13":"△13", "maj7#11":"△7(♯11)",
+  "dim":"°", "dim7":"°7", "m7b5":"ø7", "aug":"+", "7#5":"7+5",
+  "sus4":"sus", "7b9":"7(♭9)", "7#9":"7(♯9)", "7#11":"7(♯11)", "7b13":"7(♭13)"
+};
+
+var PICK_QUALITIES = ["major","minor","7","maj7","m7","dim","aug","sus2","sus4","6","m6",
+                      "add9","madd9","9","maj9","m9","dim7","m7b5","mmaj7","7sus4","5"];
+var PICK_ROOTS = ["C","C#","Db","D","Eb","E","F","F#","Gb","G","Ab","A","Bb","B"];
+
+var ALIASES = {
+  "":"major","maj":"major","major":"major",
+  "m":"minor","min":"minor","minor":"minor","-":"minor",
+  "5":"5","dim":"dim","o":"dim","aug":"aug","+":"aug",
+  "sus2":"sus2","sus4":"sus4","sus":"sus4",
+  "6":"6","m6":"m6","min6":"m6","-6":"m6",
+  "7":"7","dom7":"7","maj7":"maj7","major7":"maj7","ma7":"maj7",
+  "m7":"m7","min7":"m7","-7":"m7",
+  "mmaj7":"mmaj7","minmaj7":"mmaj7","-maj7":"mmaj7","mmajor7":"mmaj7",
+  "dim7":"dim7","o7":"dim7",
+  "m7b5":"m7b5","min7b5":"m7b5","-7b5":"m7b5","halfdim":"m7b5","halfdim7":"m7b5","m7-5":"m7b5",
+  "7sus4":"7sus4","7sus":"7sus4","7b5":"7b5","7#5":"7#5","aug7":"7#5","7aug":"7#5",
+  "add9":"add9","madd9":"madd9","minadd9":"madd9","add2":"add2",
+  "9":"9","dom9":"9","maj9":"maj9","major9":"maj9","m9":"m9","min9":"m9","-9":"m9",
+  "7b9":"7b9","7#9":"7#9","69":"69","6/9":"69",
+  "11":"11","m11":"m11","min11":"m11","13":"13","maj13":"maj13","major13":"maj13"
+};
+Object.assign(ALIASES, {
+  "mi":"minor","mi6":"m6","mi7":"m7","mi9":"m9","mi11":"m11","-11":"m11",
+  "ma":"major","ma9":"maj9","ma13":"maj13","halfdiminished":"m7b5","halfdiminished7":"m7b5",
+  "+7":"7#5","7+":"7#5","7+5":"7#5","7-5":"7b5","7-9":"7b9","7+9":"7#9",
+  "7+11":"7#11","7-13":"7b13",
+  "no3":"no3","omit3":"no3","7no3":"7no3","7omit3":"7no3",
+  "maj7no3":"maj7no3","maj7omit3":"maj7no3",
+  "7#11":"7#11","maj7#11":"maj7#11","9#11":"9#11","7b13":"7b13",
+  "alt":ALT_DEFAULT,"7alt":ALT_DEFAULT,"alt7":ALT_DEFAULT,"7altered":ALT_DEFAULT
+});
+/* Case matters here: CM7 is major 7, Cm7 is minor 7. */
+var CASE_ALIASES = {"M":"major","M7":"maj7","M9":"maj9","M13":"maj13","mM7":"mmaj7","mMaj7":"mmaj7","Ma7":"maj7"};
+
+function accText(acc){
+  if (acc === -2) return "♭♭";
+  if (acc === -1) return "♭";
+  if (acc === 1)  return "♯";
+  if (acc === 2)  return "𝄪";
+  if (acc < -2)   return "♭".repeat(-acc);
+  if (acc > 2)    return "♯".repeat(acc);
+  return "";
+}
+function accAscii(acc){
+  if (acc < 0) return "b".repeat(-acc);
+  if (acc > 0) return "#".repeat(acc);
+  return "";
+}
+function accVN(acc){
+  if (acc === -2) return " giáng kép";
+  if (acc === -1) return " giáng";
+  if (acc === 1)  return " thăng";
+  if (acc === 2)  return " thăng kép";
+  return "";
+}
+function spellName(letterIdx, acc){ return LETTERS[letterIdx] + accText(acc); }
+function spellVN(letterIdx, acc){ return LETTER_VN[letterIdx] + accVN(acc); }
+
+/* "♭3", "5", "♯9", "♭♭7" */
+function degreeLabel(degree, semitones){
+  var simple = ((degree - 1) % 7) + 1;
+  var octaves = Math.floor((degree - 1) / 7);
+  var diff = (semitones - octaves * 12) - DEGREE_BASE[simple];
+  return accText(diff) + degree;
+}
+function intervalVN(degree, semitones){
+  if (degree === 1) return "Nốt gốc";
+  var simple = ((degree - 1) % 7) + 1;
+  var octaves = Math.floor((degree - 1) / 7);
+  var diff = (semitones - octaves * 12) - DEGREE_BASE[simple];
+  var perfect = (simple === 1 || simple === 4 || simple === 5);
+  var kind;
+  if (perfect) kind = diff === 0 ? "đúng" : (diff === -1 ? "giảm" : "tăng");
+  else kind = diff === 0 ? "trưởng" : (diff === -1 ? "thứ" : (diff === -2 ? "giảm" : "tăng"));
+  return "Quãng " + degree + " " + kind;
+}
+
+/* Vietnamese input: "Đô thứ 7", "Si giáng 7", "Fa thăng thứ", "Sol trưởng" */
+function normalizeVietnamese(input){
+  var s = input.trim().toLowerCase();
+  var m = s.match(/^(đô|do|rê|re|mi|fa|sol|la|si)(?:\s+|$)(.*)$/);
+  if (!m) return input;
+  var roots = {"đô":"C","do":"C","rê":"D","re":"D","mi":"E","fa":"F","sol":"G","la":"A","si":"B"};
+  var root = roots[m[1]], rest = " " + m[2].trim() + " ", acc = "";
+  if (/^\s*(thăng|thang)\s/.test(rest))      { acc = "#"; rest = rest.replace(/thăng|thang/, " "); }
+  else if (/^\s*(giáng|giang)\s/.test(rest)) { acc = "b"; rest = rest.replace(/giáng|giang/, " "); }
+  rest = rest
+    .replace(/bảy|bay/g, "7").replace(/chín|chin/g, "9")
+    .replace(/sáu|sau/g, "6").replace(/năm|nam/g, "5")
+    .replace(/nửa giảm|nua giam/g, "m7b5")
+    .replace(/(trưởng|truong)\s*7/g, "maj7").replace(/(trưởng|truong)\s*9/g, "maj9")
+    .replace(/(thứ|thu)\s*7/g, "m7").replace(/(thứ|thu)\s*9/g, "m9")
+    .replace(/thứ|thu/g, "m").replace(/trưởng|truong/g, "")
+    .replace(/giảm|giam/g, "dim").replace(/tăng|tang/g, "aug")
+    .replace(/treo\s*/g, "sus").replace(/thêm\s*|them\s*/g, "add")
+    .replace(/\s+/g, "");
+  return root + acc + rest;
+}
+
+function parseNoteName(s){
+  var m = String(s).match(/^([A-Ga-g])(##|bb|#|b|x)?$/);
+  if (!m) return null;
+  var letterIdx = LETTERS.indexOf(m[1].toUpperCase());
+  var a = m[2] || "";
+  var acc = a === "#" ? 1 : a === "##" || a === "x" ? 2 : a === "b" ? -1 : a === "bb" ? -2 : 0;
+  return {letterIdx: letterIdx, acc: acc};
+}
+
+/* Returns {root, quality, slash} or null. */
+function parseChord(raw){
+  if (!raw) return null;
+  var s = normalizeVietnamese(String(raw).trim());
+  /* A triangle with nothing after it: jazz habit reads it as maj7,
+     but the result says so, since some writers mean a plain triad. */
+  var triangleAlone = /[Δ△]\s*(\/.*)?$/.test(s);
+  s = s.replace(/♯/g,"#").replace(/♭/g,"b").replace(/♮/g,"")
+       .replace(/𝄪/g,"x").replace(/𝄫/g,"bb")
+       .replace(/[Δ△](13|9|7)?/g, function(_, n){
+         return n === "13" ? "maj13" : n === "9" ? "maj9" : "maj7"; })
+       .replace(/[øØ]7?/g,"m7b5")
+       .replace(/°/g,"dim").replace(/[−–—]/g,"-")
+       .replace(/[(),\s]/g,"");
+  if (!s) return null;
+  s = s.replace(/6\/9/g, "69");          /* C6/9 is a quality, not a slash chord */
+
+  var slash = null, parts = s.split("/");
+  if (parts.length > 2) return null;
+  if (parts.length === 2){
+    slash = parseNoteName(parts[1]);
+    if (!slash) return null;
+    s = parts[0];
+  }
+  var m = s.match(/^([A-Ga-g])(##|bb|#|b|x)?(.*)$/);
+  if (!m) return null;
+  var root = parseNoteName(m[1] + (m[2] || ""));
+  var rest = m[3] || "";
+  var quality = CASE_ALIASES[rest] || ALIASES[rest.toLowerCase()];
+  if (!quality || !QUALITIES[quality]) return null;
+  return {root: root, quality: quality, slash: slash, triangleAlone: triangleAlone};
+}
+
+function chordSymbol(parsed){
+  var s = spellName(parsed.root.letterIdx, parsed.root.acc) + QUALITIES[parsed.quality].suffix;
+  if (parsed.slash) s += "/" + spellName(parsed.slash.letterIdx, parsed.slash.acc);
+  return s;
+}
+function chordAscii(parsed){
+  var s = LETTERS[parsed.root.letterIdx] + accAscii(parsed.root.acc) + QUALITIES[parsed.quality].ascii;
+  if (parsed.slash) s += "/" + LETTERS[parsed.slash.letterIdx] + accAscii(parsed.slash.acc);
+  return s;
+}
+function chordVN(parsed){
+  var s = spellVN(parsed.root.letterIdx, parsed.root.acc) + " " + QUALITIES[parsed.quality].vn;
+  if (parsed.slash) s += ", nốt bass " + spellVN(parsed.slash.letterIdx, parsed.slash.acc);
+  return s;
+}
+
+/* Abstract voicing: notes relative to the root, lowest first.
+   Each note keeps its degree so the analysis table stays honest
+   even after an inversion lifts it an octave. */
+function buildVoicing(parsed, inversion){
+  var q = QUALITIES[parsed.quality];
+  var notes = q.intervals.map(function(iv){
+    return {degree: iv[0], baseSemi: iv[1], semi: iv[1], letterOffset: iv[0] - 1, bass: false};
+  });
+
+  function rotate(k){
+    k = ((k % notes.length) + notes.length) % notes.length;
+    if (!k) return notes;
+    var lifted = notes.slice(k).concat(notes.slice(0, k).map(function(n){
+      return {degree:n.degree, baseSemi:n.baseSemi, semi:n.semi + 12,
+              letterOffset:n.letterOffset + 7, bass:n.bass};
+    }));
+    /* Extensions sit more than an octave up, so a plain rotation can
+       leave a note under the new bass. Lift those, then read the
+       chord from the bottom, the way it will be played. */
+    var bassSemi = lifted[0].semi;
+    lifted.forEach(function(n, i){
+      while (i > 0 && n.semi <= bassSemi){ n.semi += 12; n.letterOffset += 7; }
+    });
+    return lifted.sort(function(a, b){ return a.semi - b.semi; });
+  }
+
+  if (parsed.slash){
+    var rootPc = BASE_SEMI[parsed.root.letterIdx] + parsed.root.acc;
+    var bassPc = BASE_SEMI[parsed.slash.letterIdx] + parsed.slash.acc;
+    var rel = ((bassPc - rootPc) % 12 + 12) % 12;
+    var idx = -1;
+    notes.forEach(function(n, i){
+      var letter = ((parsed.root.letterIdx + n.letterOffset) % 7 + 7) % 7;
+      if (((n.semi % 12) + 12) % 12 === rel && letter === parsed.slash.letterIdx) idx = i;
+    });
+    if (idx > 0){
+      var rotated = rotate(idx);
+      rotated[0] = Object.assign({}, rotated[0], {bass: true});
+      return rotated;
+    }
+    if (idx === 0) return notes;                 /* C/C — plain root position */
+    var letterDiff = ((parsed.slash.letterIdx - parsed.root.letterIdx) % 7 + 7) % 7;
+    var bassNote = {
+      degree: 0, baseSemi: null,
+      semi: rel === 0 ? -12 : rel - 12,
+      letterOffset: letterDiff === 0 ? -7 : letterDiff - 7,
+      bass: true
+    };
+    return [bassNote].concat(notes);
+  }
+  return rotate(inversion || 0);
+}
+
+/* Put the abstract voicing into a real register for one clef.
+   The octave is chosen so the chord sits comfortably in that clef:
+   C4–B♭4 in the treble, C3–B♭3 in the bass. */
+function realise(parsed, voicing, targetCentre){
+  var best = null;
+  for (var octave = 1; octave <= 6; octave++){
+    var rootMidi = (octave + 1) * 12 + BASE_SEMI[parsed.root.letterIdx] + parsed.root.acc;
+    var midis = voicing.map(function(n){ return rootMidi + n.semi; });
+    var centre = (Math.min.apply(null, midis) + Math.max.apply(null, midis)) / 2;
+    var diff = Math.abs(centre - targetCentre);
+    if (!best || diff < best.diff - 0.001) best = {octave: octave, rootMidi: rootMidi, diff: diff};
+  }
+  return voicing.map(function(n, i){
+    var midi = best.rootMidi + n.semi;
+    var step = best.octave * 7 + parsed.root.letterIdx + n.letterOffset;  /* C4 = 28 */
+    var letterIdx = ((step % 7) + 7) % 7;
+    var noteOctave = Math.floor(step / 7);
+    var natural = (noteOctave + 1) * 12 + BASE_SEMI[letterIdx];
+    var acc = midi - natural;
+    return {
+      index: i, degree: n.degree, baseSemi: n.baseSemi, bass: n.bass,
+      midi: midi, step: step, letterIdx: letterIdx, acc: acc, octave: noteOctave,
+      name: spellName(letterIdx, acc), vn: spellVN(letterIdx, acc)
+    };
+  });
+}
+var TREBLE_CENTRE = 68, BASS_CENTRE = 51;
+
+/* =====================================================================
+   App
+   ===================================================================== */
+function initApp(){
+  var $ = function(id){ return document.getElementById(id); };
+  /* The tablet CSS query, in one place: coarse primary pointer, no
+     hover, and too big to be a phone in either orientation. */
+  function isTouchTablet(){
+    return window.matchMedia("(pointer: coarse) and (hover: none) and " +
+      "(min-width: 641px) and (min-height: 501px)").matches;
+  }
+  var state = {
+    parsed: parseChord("Cm7"), inversion: 0,
+    showNames: true,
+    voicing: [], right: [], left: []
+  };
+  var EXAMPLES = ["C","Am","Cm7","Fmaj7","G7","Dm7","B♭7","F♯dim","Am7♭5","C/E","Csus4","Cadd9"];
+
+  /* ---------- rotation and resizing ----------
+     The mode is decided from the frame the page is really in, not
+     from a media query measured against a bare screen: under
+     Safari's and the host's bars a landscape iPad frame can be
+     shorter than the tablet query's 501px floor, which is how the
+     portrait grand staff survived a rotation and khoá Fa ended up
+     below the fold. A coarse-pointer frame at least 1000px wide is
+     a tablet however short the bars leave it (no phone is that
+     wide); the old floors still cover the rest, so phones and
+     computers keep exactly the layouts they had. */
+  function layoutMode(w, h, coarse){
+    if (!coarse || w < 641) return "";
+    if (w > h) return (h >= 501 || w >= 1000) ? "touch-tablet-landscape" : "";
+    return h >= 501 ? "touch-tablet-portrait" : "";
+  }
+  function redrawStaves(){
+    if (!state.right.length || !state.left.length) return;
+    $("staffRight").innerHTML = staffSVG("right", state.right);
+    $("staffLeft").innerHTML  = staffSVG("left", state.left);
+    $("staffGrand").innerHTML = grandStaffSVG();
+  }
+  var currentLayout = null;
+  function syncLayout(){
+    var coarse = window.matchMedia("(pointer: coarse) and (hover: none)").matches;
+    var mode = layoutMode(window.innerWidth, window.innerHeight, coarse);
+    document.documentElement.classList.toggle(
+      "touch-tablet-landscape", mode === "touch-tablet-landscape");
+    document.documentElement.classList.toggle(
+      "touch-tablet-portrait", mode === "touch-tablet-portrait");
+    /* phones turning sideways and a computer window dragged across
+       the 640px line switch layouts in CSS alone; redraw there too,
+       so no layout ever shows a drawing made for another one */
+    var key = mode || (window.innerWidth <= 640 ? "phone" :
+      window.innerWidth > window.innerHeight ? "wide" : "tall");
+    if (key !== currentLayout){
+      var first = currentLayout === null;
+      currentLayout = key;
+      /* Draw every staff again for the new layout. The chord, the
+         inversion and the note-name toggle all live in state and in
+         controls outside the drawings, so a rotation keeps them. */
+      if (!first) redrawStaves();
+    }
+  }
+  var layoutTimer = null;
+  function layoutChanged(){
+    /* iOS fires orientationchange before the new size is in place,
+       so settle briefly, then measure the frame as it really is. */
+    clearTimeout(layoutTimer);
+    layoutTimer = setTimeout(syncLayout, 60);
+    setTimeout(syncLayout, 350);
+  }
+  window.addEventListener("resize", layoutChanged);
+  window.addEventListener("orientationchange", layoutChanged);
+  if (window.visualViewport)
+    window.visualViewport.addEventListener("resize", layoutChanged);
+  syncLayout();
+
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+
+  /* ---------- audio: a small piano, synthesised ---------- */
+  var ctx = null, dry = null, verb = null, noiseBuf = null, bus = null, timers = [];
+
+  function ensureAudio(){
+    if (!ctx){
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return false;
+      ctx = new AC();
+      var comp = ctx.createDynamicsCompressor();
+      comp.threshold.value = -18; comp.ratio.value = 4; comp.attack.value = 0.004; comp.release.value = 0.24;
+      comp.connect(ctx.destination);
+      dry = ctx.createGain(); dry.gain.value = 0.92; dry.connect(comp);
+
+      verb = ctx.createConvolver();
+      var len = Math.floor(ctx.sampleRate * 1.7);
+      var impulse = ctx.createBuffer(2, len, ctx.sampleRate);
+      for (var ch = 0; ch < 2; ch++){
+        var d = impulse.getChannelData(ch);
+        for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6);
+      }
+      verb.buffer = impulse;
+      var wet = ctx.createGain(); wet.gain.value = 0.20;
+      verb.connect(wet); wet.connect(comp);
+
+      noiseBuf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 0.06), ctx.sampleRate);
+      var nd = noiseBuf.getChannelData(0);
+      for (var j = 0; j < nd.length; j++) nd[j] = (Math.random() * 2 - 1) * (1 - j / nd.length);
+    }
+    /* iPhone Safari starts the context suspended and can leave it
+       "interrupted" after switching apps or taking a call. This is
+       only ever called from inside a tap, so resuming here is the
+       gesture Safari requires. */
+    if (ctx.state !== "running" && ctx.state !== "closed") ctx.resume();
+    return true;
+  }
+  /* Belt and braces for phones: any tap wakes a context iOS put to
+     sleep in the background, and returning to the page tries too
+     (Safari may refuse until the next tap, which the line above
+     then covers). */
+  document.addEventListener("pointerdown", function(){
+    if (ctx && ctx.state !== "running" && ctx.state !== "closed") ctx.resume();
+  }, true);
+  document.addEventListener("visibilitychange", function(){
+    if (!document.hidden && ctx && ctx.state === "suspended") ctx.resume();
+  });
+  function newBus(){
+    if (bus){                                   /* damp whatever is still ringing */
+      var old = bus, t = ctx.currentTime;
+      old.gain.cancelScheduledValues(t);
+      old.gain.setValueAtTime(old.gain.value, t);
+      old.gain.exponentialRampToValueAtTime(0.0001, t + 0.09);
+      setTimeout(function(){ try { old.disconnect(); } catch(e){} }, 300);
+    }
+    bus = ctx.createGain(); bus.gain.value = 1;
+    bus.connect(dry); bus.connect(verb);
+    return bus;
+  }
+  function playTone(midi, when, velocity, out){
+    var freq = 440 * Math.pow(2, (midi - 69) / 12);
+    var duration = Math.max(1.7, Math.min(3.4, 3.6 - (midi - 36) * 0.022));
+    var filter = ctx.createBiquadFilter();
+    filter.type = "lowpass";
+    filter.frequency.value = Math.min(8500, freq * 9 + 900);
+    filter.Q.value = 0.4;
+    var amp = ctx.createGain();
+    amp.gain.setValueAtTime(0, when);
+    amp.gain.linearRampToValueAtTime(velocity, when + 0.005);
+    amp.gain.exponentialRampToValueAtTime(velocity * 0.42, when + 0.32);
+    amp.gain.exponentialRampToValueAtTime(0.0001, when + duration);
+    filter.connect(amp); amp.connect(out);
+
+    /* Harmonics that die away faster the higher they are — that decay
+       is most of what makes a tone read as a piano rather than an organ. */
+    var partials = [[1,1,1],[2,0.52,0.62],[3,0.27,0.4],[4,0.13,0.26],[5,0.065,0.17],[6,0.035,0.12],[8,0.016,0.08]];
+    partials.forEach(function(p){
+      if (freq * p[0] > 12000) return;
+      var osc = ctx.createOscillator();
+      osc.type = "sine";
+      osc.frequency.value = freq * p[0] * (1 + (p[0] - 1) * 0.00035);   /* slight string inharmonicity */
+      var g = ctx.createGain();
+      g.gain.setValueAtTime(p[1], when);
+      g.gain.exponentialRampToValueAtTime(0.0001, when + duration * p[2]);
+      osc.connect(g); g.connect(filter);
+      osc.start(when); osc.stop(when + duration + 0.05);
+    });
+    var hammer = ctx.createBufferSource(); hammer.buffer = noiseBuf;
+    var bp = ctx.createBiquadFilter(); bp.type = "bandpass";
+    bp.frequency.value = Math.min(6000, freq * 5 + 800); bp.Q.value = 0.8;
+    var hg = ctx.createGain();
+    hg.gain.setValueAtTime(velocity * 0.16, when);
+    hg.gain.exponentialRampToValueAtTime(0.0001, when + 0.045);
+    hammer.connect(bp); bp.connect(hg); hg.connect(out);
+    hammer.start(when);
+  }
+
+  function clearTimers(){ timers.forEach(clearTimeout); timers = []; }
+  function later(fn, ms){ timers.push(setTimeout(fn, ms)); }
+  function clearPlaying(){
+    document.querySelectorAll(".playing").forEach(function(el){ el.classList.remove("playing"); });
+  }
+  function lightUp(hand, index, midi){
+    document.querySelectorAll('[data-note="' + hand + ':' + index + '"]').forEach(function(el){
+      el.classList.add("playing");
+    });
+    document.querySelectorAll('[data-pill="' + index + '"]').forEach(function(el){
+      el.classList.add("playing");
+    });
+    document.querySelectorAll('[data-key="' + midi + '"]').forEach(function(el){
+      el.classList.add("playing");
+    });
+  }
+  /* events: [{at: ms, notes: [{hand, note}]}] */
+  function runSequence(events){
+    if (!ensureAudio()) return;
+    clearTimers(); clearPlaying();
+    var out = newBus();
+    var start = ctx.currentTime + 0.06;
+    events.forEach(function(ev){
+      var vel = ev.notes.length > 1 ? 0.62 / Math.sqrt(ev.notes.length / 2.2) : 0.66;
+      ev.notes.forEach(function(item){
+        playTone(item.note.midi, start + ev.at / 1000, vel, out);
+      });
+      later(function(){
+        if (ev.reset) clearPlaying();
+        ev.notes.forEach(function(item){ lightUp(item.hand, item.note.index, item.note.midi); });
+      }, ev.at + 60);
+    });
+    var last = events.length ? events[events.length - 1].at : 0;
+    later(clearPlaying, last + 1900);
+  }
+
+  function handNotes(hand){
+    if (hand === "left")  return [{hand:"left",  notes:state.left}];
+    if (hand === "right") return [{hand:"right", notes:state.right}];
+    return [{hand:"left", notes:state.left}, {hand:"right", notes:state.right}];
+  }
+
+  /* The staff buttons are the only playback controls, so the arpeggio
+     keeps the former medium pace: one note every 470 ms. */
+  var ARPEGGIO_STEP_MS = 470;
+  function play(mode, hand){
+    var notes = hand === "left" ? state.left : state.right;
+    if (mode === "arpeggio"){
+      runSequence(notes.map(function(note, i){
+        return {at: i * ARPEGGIO_STEP_MS, reset: i === 0,
+                notes: [{hand: hand, note: note}]};
+      }));
+    } else if (mode === "block"){
+      runSequence([{at: 0, reset: true, notes: notes.map(function(note){
+        return {hand: hand, note: note};
+      })}]);
+    }
+  }
+  function playSingle(hand, note){
+    if (!ensureAudio()) return;
+    clearTimers(); clearPlaying();
+    playTone(note.midi, ctx.currentTime + 0.02, 0.7, newBus());
+    lightUp(hand, note.index, note.midi);
+    later(clearPlaying, 1500);
+  }
+
+  /* ---------- staff drawing ---------- */
+  var CLEFS = {
+    right: {glyph:"𝄞", bottomStep:30, cls:"treble"},   /* bottom line E4 */
+    left:  {glyph:"𝄢", bottomStep:18, cls:"bass"}      /* bottom line G2 */
+  };
+  function staffSVG(hand, notes){
+    var clef = CLEFS[hand];
+    /* Noto Music is drawn with a staff space of 220 font units and the
+       baseline on the bottom staff line, so a 22px space means a 100px
+       music font and the clefs land exactly where they should. */
+    var SPACE = 22;
+    var bottomY = 190, topY = bottomY - SPACE * 4;
+    function y(step){ return bottomY - (step - clef.bottomStep) * SPACE / 2; }
+
+    /* The frame is only as wide as this chord needs, so the two staves
+       sit side by side in a narrow panel without the notes shrinking:
+       no long empty staff trailing past the note names, and no wide
+       gap between clef and chord. Chords with many accidentals, a
+       note stepped aside, or long names (B♭♭) widen it just enough.
+       Both staves share the layout so they stay the same scale. */
+    var accCols = 0, stepped = false, labelW = 16;
+    [state.right, state.left].forEach(function(ns){
+      if (!ns || !ns.length) ns = notes;
+      var cols = [];
+      ns.slice().sort(function(a,b){ return b.step - a.step; }).forEach(function(n){
+        if (!n.acc) return;
+        var col = 0;
+        while (cols[col] !== undefined && Math.abs(cols[col] - n.step) < 6) col++;
+        cols[col] = n.step;
+        accCols = Math.max(accCols, col + 1);
+      });
+      for (var i = 1; i < ns.length; i++)
+        if (ns[i].step - ns[i-1].step <= 1) stepped = true;
+      ns.forEach(function(n){
+        labelW = Math.max(labelW, 16 + (n.name.length - 1) * 12);
+      });
+    });
+    var x0 = 16;
+    /* the clef ink ends near x=105, so the leftmost accidental column
+       is kept clear of it however many columns the chord needs */
+    var chordX = Math.max(242, 168 + (accCols - 1) * 28);
+    var labelX = chordX + (stepped ? 40 : 0) + 84;
+    var x1 = labelX + labelW + 34, W = x1 + 16;
+
+    /* Crop the frame to what this chord actually draws instead of a
+       fixed tall box: the treble clef reaches ~44 units above the top
+       line and ~39 below the bottom one, accidentals rise well above
+       their notehead, and extensions (9/11/13), inversions and low
+       bass notes push the frame out only when they are present. Both
+       staves share one frame so their lines stay level side by side. */
+    var viewTop = topY - 50, viewBottom = bottomY + 45;
+    [["right", state.right], ["left", state.left]].forEach(function(pair){
+      var c = CLEFS[pair[0]], ns = (pair[1] && pair[1].length) ? pair[1] : notes;
+      var ys = ns.map(function(n){
+        var ny = bottomY - (n.step - c.bottomStep) * SPACE / 2;
+        viewTop = Math.min(viewTop, ny - (n.acc ? 54 : 16));
+        viewBottom = Math.max(viewBottom, ny + (n.acc ? 34 : 16));
+        return ny;
+      });
+      if (state.showNames){           /* crowded names are nudged down */
+        ys.sort(function(a,b){ return a - b; });
+        for (var l = 1; l < ys.length; l++)
+          if (ys[l] - ys[l-1] < 23) ys[l] = ys[l-1] + 23;
+        if (ys.length){
+          viewTop = Math.min(viewTop, ys[0] - 14);
+          viewBottom = Math.max(viewBottom, ys[ys.length - 1] + 14);
+        }
+      }
+    });
+    var H = viewBottom - viewTop;
+
+    var s = [];
+    s.push('<svg class="staff-svg" viewBox="0 ' + viewTop + ' ' + W + ' ' + H + '" role="img" aria-label="' +
+      esc((hand === "right" ? "Khoá Sol" : "Khoá Fa") + ": " + notes.map(function(n){return n.name;}).join(", ")) + '">');
+    for (var i = 0; i < 5; i++){
+      var ly = bottomY - i * SPACE;
+      s.push('<line class="staff-line" x1="' + x0 + '" y1="' + ly + '" x2="' + x1 + '" y2="' + ly + '"/>');
+    }
+    /* final barline */
+    s.push('<line class="barline" stroke-width="1.6" x1="' + (x1 - 9) + '" y1="' + topY + '" x2="' + (x1 - 9) + '" y2="' + bottomY + '"/>');
+    s.push('<rect x="' + (x1 - 5) + '" y="' + topY + '" width="5" height="' + (bottomY - topY) + '" fill="#2b2f36"/>');
+    s.push('<text class="clef" x="28" y="' + bottomY + '" font-size="100">' + clef.glyph + '</text>');
+
+    /* Notes a second apart cannot share a column: the upper one steps right. */
+    var placed = notes.map(function(n){ return {note:n, x:chordX, y:y(n.step)}; });
+    for (var p = 1; p < placed.length; p++){
+      if (placed[p].note.step - placed[p-1].note.step <= 1 && placed[p-1].x === chordX)
+        placed[p].x = chordX + 40;
+    }
+    /* Accidentals get their own columns when they would collide. */
+    var columns = [];
+    placed.slice().sort(function(a,b){ return b.note.step - a.note.step; }).forEach(function(pl){
+      if (!pl.note.acc) return;
+      var col = 0;
+      while (columns[col] !== undefined && Math.abs(columns[col] - pl.note.step) < 6) col++;
+      columns[col] = pl.note.step;
+      pl.accX = chordX - 38 - col * 28;
+    });
+
+    /* ledger lines first, under the noteheads */
+    placed.forEach(function(pl){
+      var step = pl.note.step, lo = clef.bottomStep, hi = clef.bottomStep + 8, ls;
+      /* A note in the space just outside the staff gets no ledger line. */
+      if (step < lo) for (ls = lo - 2; ls >= step; ls -= 2)
+        s.push('<line class="ledger" x1="' + (pl.x - 29) + '" y1="' + y(ls) + '" x2="' + (pl.x + 29) + '" y2="' + y(ls) + '"/>');
+      if (step > hi) for (ls = hi + 2; ls <= step; ls += 2)
+        s.push('<line class="ledger" x1="' + (pl.x - 29) + '" y1="' + y(ls) + '" x2="' + (pl.x + 29) + '" y2="' + y(ls) + '"/>');
+    });
+
+    if (state.showNames){
+      var labels = placed.map(function(pl){ return {pl:pl, y:pl.y}; })
+                         .sort(function(a,b){ return a.y - b.y; });
+      for (var l = 1; l < labels.length; l++)
+        if (labels[l].y - labels[l-1].y < 23) labels[l].y = labels[l-1].y + 23;
+      labels.forEach(function(lb){
+        s.push('<line class="label-leader" x1="' + (lb.pl.x + 26) + '" y1="' + lb.pl.y +
+               '" x2="' + (labelX - 8) + '" y2="' + (lb.y - 1) + '"/>');
+        s.push('<text class="note-label" x="' + labelX + '" y="' + (lb.y + 7) + '">' + esc(lb.pl.note.name) + '</text>');
+      });
+    }
+
+    placed.forEach(function(pl){
+      var n = pl.note;
+      s.push('<g class="staff-note" data-note="' + hand + ':' + n.index + '" data-hand="' + hand +
+             '" data-index="' + n.index + '"><title>' + esc(n.name) + ' — bấm để nghe</title>');
+      if (n.acc){
+        var acc = n.acc === -1 ? {g:"♭", size:92, dy:10}
+                : n.acc === -2 ? {g:"𝄫", size:84, dy:10}
+                : n.acc ===  1 ? {g:"♯", size:80, dy:14}
+                : n.acc ===  2 ? {g:"𝄪", size:92, dy:12}
+                : {g:accText(n.acc), size:70, dy:10};
+        s.push('<text class="accidental" x="' + pl.accX + '" y="' + (pl.y + acc.dy) +
+               '" font-size="' + acc.size + '" text-anchor="middle">' + acc.g + '</text>');
+      }
+      s.push('<ellipse class="note-halo" cx="' + pl.x + '" cy="' + pl.y + '" rx="30" ry="19"/>');
+      s.push('<circle cx="' + pl.x + '" cy="' + pl.y + '" r="24" fill="transparent"/>');
+      /* an open whole-note head, so the staff line still reads through it */
+      s.push('<ellipse class="notehead" cx="' + pl.x + '" cy="' + pl.y + '" rx="17" ry="10.2" ' +
+             'transform="rotate(-17 ' + pl.x + ' ' + pl.y + ')"/>');
+      s.push('</g>');
+    });
+    s.push('</svg>');
+    return s.join("");
+  }
+
+  /* ---------- piano grand staff, portrait phones only ----------
+     One card drawn the way a piano score is: khoá Sol above khoá Fa,
+     a brace joining them at the start, the opening and final
+     barlines running through both staves, and the two hands in the
+     same column. Genuinely smaller than the desktop cards — a 12.5px
+     staff space where the two phone cards rendered at about 20px —
+     because QQ found those notes too big for one iPhone page; the
+     note names keep their own readable size. The gap between the
+     staves grows only when this chord needs it, so ledger notes,
+     accidentals and names of the two hands never sit on each other.
+     The desktop drawing above is not touched by any of this. */
+  function grandStaffSVG(){
+    var SPACE = 12.5, STAFF_H = SPACE * 4;
+    var stepped = false;
+    [state.right, state.left].forEach(function(ns){
+      for (var i = 1; i < ns.length; i++)
+        if (ns[i].step - ns[i-1].step <= 1) stepped = true;
+    });
+    var x0 = 36, x1 = 348, W = 360, chordX = 206;
+    var labelX = chordX + (stepped ? 27 : 0) + 50;
+
+    function layout(hand, notes, bottomY){
+      var clef = CLEFS[hand];
+      function y(step){ return bottomY - (step - clef.bottomStep) * SPACE / 2; }
+      /* Notes a second apart cannot share a column: the upper one steps right. */
+      var placed = notes.map(function(n){ return {note:n, x:chordX, y:y(n.step)}; });
+      for (var p = 1; p < placed.length; p++){
+        if (placed[p].note.step - placed[p-1].note.step <= 1 && placed[p-1].x === chordX)
+          placed[p].x = chordX + 27;
+      }
+      /* Accidentals get their own columns when they would collide. */
+      var columns = [];
+      placed.slice().sort(function(a,b){ return b.note.step - a.note.step; }).forEach(function(pl){
+        if (!pl.note.acc) return;
+        var col = 0;
+        while (columns[col] !== undefined && Math.abs(columns[col] - pl.note.step) < 6) col++;
+        columns[col] = pl.note.step;
+        pl.accX = chordX - 26 - col * 19;
+      });
+      var labels = [];
+      if (state.showNames){
+        labels = placed.map(function(pl){ return {pl:pl, y:pl.y}; })
+                       .sort(function(a,b){ return a.y - b.y; });
+        for (var l = 1; l < labels.length; l++)
+          if (labels[l].y - labels[l-1].y < 15) labels[l].y = labels[l-1].y + 15;
+      }
+      /* Everything this hand actually inks: an accidental rises well
+         above its notehead, and crowded names are nudged down. */
+      var inkTop = Infinity, inkBottom = -Infinity;
+      placed.forEach(function(pl){
+        inkTop = Math.min(inkTop, pl.y - (pl.note.acc ? 30 : 9));
+        inkBottom = Math.max(inkBottom, pl.y + (pl.note.acc ? 18 : 9));
+      });
+      labels.forEach(function(lb){
+        inkTop = Math.min(inkTop, lb.y - 8);
+        inkBottom = Math.max(inkBottom, lb.y + 8);
+      });
+      return {hand:hand, clef:clef, notes:notes, topY:bottomY - STAFF_H, bottomY:bottomY,
+              placed:placed, labels:labels, inkTop:inkTop, inkBottom:inkBottom};
+    }
+
+    /* Treble on top; the bass is laid out at the same origin, then
+       moved down by whatever gap keeps the two hands' ink apart. */
+    var R = layout("right", state.right, STAFF_H);
+    var L = layout("left", state.left, STAFF_H);
+    var gap = Math.max(48,
+      Math.max(0, R.inkBottom - STAFF_H) + Math.max(0, -L.inkTop) + 7);
+    var shift = STAFF_H + gap;
+    L.topY += shift; L.bottomY += shift; L.inkTop += shift; L.inkBottom += shift;
+    L.placed.forEach(function(pl){ pl.y += shift; });
+    L.labels.forEach(function(lb){ lb.y += shift; });
+
+    /* Crop to the ink: the treble clef reaches above the top line,
+       the bass clef a little below the bottom one, and extensions or
+       low bass notes push the frame out only when they are present. */
+    var viewTop = Math.min(-27, R.inkTop) - 3;
+    var viewBottom = Math.max(L.bottomY + 13, L.inkBottom) + 3;
+    var H = viewBottom - viewTop;
+
+    function yOf(h, step){ return h.bottomY - (step - h.clef.bottomStep) * SPACE / 2; }
+    var s = [];
+    s.push('<svg class="grand-svg" viewBox="0 ' + viewTop + ' ' + W + ' ' + H + '" role="img" aria-label="' +
+      esc("Khuông piano. Khoá Sol: " + state.right.map(function(n){return n.name;}).join(", ") +
+          ". Khoá Fa: " + state.left.map(function(n){return n.name;}).join(", ")) + '">');
+    [R, L].forEach(function(h){
+      for (var i = 0; i < 5; i++){
+        var ly = h.bottomY - i * SPACE;
+        s.push('<line class="staff-line" x1="' + x0 + '" y1="' + ly + '" x2="' + x1 + '" y2="' + ly + '"/>');
+      }
+    });
+    /* Opening and final barlines run through both staves, as in a
+       piano score, and the brace joins them at the start. */
+    s.push('<line class="barline" stroke-width="1.6" x1="' + x0 + '" y1="' + R.topY + '" x2="' + x0 + '" y2="' + L.bottomY + '"/>');
+    s.push('<line class="barline" stroke-width="1.2" x1="' + (x1 - 7) + '" y1="' + R.topY + '" x2="' + (x1 - 7) + '" y2="' + L.bottomY + '"/>');
+    s.push('<rect x="' + (x1 - 4) + '" y="' + R.topY + '" width="4" height="' + (L.bottomY - R.topY) + '" fill="#2b2f36"/>');
+    var mid = (R.topY + L.bottomY) / 2, bt = R.topY, bb = L.bottomY;
+    s.push('<path class="brace" d="M29 ' + (bt + 1) +
+      ' C19 ' + (bt + 1) + ' 19 ' + (bt + 14) + ' 19 ' + (bt + 27) +
+      ' L19 ' + (mid - 16) +
+      ' C19 ' + (mid - 7) + ' 15 ' + (mid - 4) + ' 9 ' + mid +
+      ' C15 ' + (mid + 4) + ' 19 ' + (mid + 7) + ' 19 ' + (mid + 16) +
+      ' L19 ' + (bb - 27) +
+      ' C19 ' + (bb - 14) + ' 19 ' + (bb - 1) + ' 29 ' + (bb - 1) + '"/>');
+    [R, L].forEach(function(h){
+      /* 12.5px space means a 57px music font (see staffSVG), so the
+         clefs land exactly where they should. */
+      s.push('<text class="clef" x="43" y="' + h.bottomY + '" font-size="57">' + h.clef.glyph + '</text>');
+    });
+
+    [R, L].forEach(function(h){
+      /* ledger lines first, under the noteheads */
+      h.placed.forEach(function(pl){
+        var step = pl.note.step, lo = h.clef.bottomStep, hi = h.clef.bottomStep + 8, ls;
+        /* A note in the space just outside the staff gets no ledger line. */
+        if (step < lo) for (ls = lo - 2; ls >= step; ls -= 2)
+          s.push('<line class="ledger" x1="' + (pl.x - 18) + '" y1="' + yOf(h, ls) + '" x2="' + (pl.x + 18) + '" y2="' + yOf(h, ls) + '"/>');
+        if (step > hi) for (ls = hi + 2; ls <= step; ls += 2)
+          s.push('<line class="ledger" x1="' + (pl.x - 18) + '" y1="' + yOf(h, ls) + '" x2="' + (pl.x + 18) + '" y2="' + yOf(h, ls) + '"/>');
+      });
+      h.labels.forEach(function(lb){
+        s.push('<line class="label-leader" x1="' + (lb.pl.x + 16) + '" y1="' + lb.pl.y +
+               '" x2="' + (labelX - 6) + '" y2="' + (lb.y - 1) + '"/>');
+        s.push('<text class="note-label" x="' + labelX + '" y="' + (lb.y + 5) + '">' + esc(lb.pl.note.name) + '</text>');
+      });
+      h.placed.forEach(function(pl){
+        var n = pl.note;
+        s.push('<g class="staff-note" data-note="' + h.hand + ':' + n.index + '" data-hand="' + h.hand +
+               '" data-index="' + n.index + '"><title>' + esc(n.name) + ' — bấm để nghe</title>');
+        if (n.acc){
+          var acc = n.acc === -1 ? {g:"♭", size:54, dy:6}
+                  : n.acc === -2 ? {g:"𝄫", size:50, dy:6}
+                  : n.acc ===  1 ? {g:"♯", size:47, dy:8}
+                  : n.acc ===  2 ? {g:"𝄪", size:54, dy:7}
+                  : {g:accText(n.acc), size:41, dy:6};
+          s.push('<text class="accidental" x="' + pl.accX + '" y="' + (pl.y + acc.dy) +
+                 '" font-size="' + acc.size + '" text-anchor="middle">' + acc.g + '</text>');
+        }
+        s.push('<ellipse class="note-halo" cx="' + pl.x + '" cy="' + pl.y + '" rx="19" ry="12"/>');
+        s.push('<circle cx="' + pl.x + '" cy="' + pl.y + '" r="16" fill="transparent"/>');
+        /* an open whole-note head, so the staff line still reads through it */
+        s.push('<ellipse class="notehead" cx="' + pl.x + '" cy="' + pl.y + '" rx="10" ry="6.1" ' +
+               'transform="rotate(-17 ' + pl.x + ' ' + pl.y + ')"/>');
+        s.push('</g>');
+      });
+    });
+    s.push('</svg>');
+    return s.join("");
+  }
+
+  /* ---------- keyboard ---------- */
+  var keyboardMidC = false;
+  /* No argument: both hands on one keyboard, for desktop and
+     landscape. One hand ("right"/"left"): a strip spanning only
+     that hand, so a phone in portrait keeps keys and note names
+     readable even for C13. */
+  function keyboardSVG(onlyHand){
+    var groups = onlyHand ? handNotes(onlyHand) : handNotes("both");
+    var marked = {};
+    groups.forEach(function(g){
+      g.notes.forEach(function(n){ marked[n.midi] = {hand:g.hand, note:n}; });
+    });
+    var midis = Object.keys(marked).map(Number);
+    var start = Math.floor(Math.min.apply(null, midis) / 12) * 12;
+    var end = Math.ceil((Math.max.apply(null, midis) + 1) / 12) * 12;
+    var minSpan = onlyHand ? 12 : 24;
+    if (end - start < minSpan) end = start + minSpan;
+    /* Piano-like proportions in a shallow strip: a 3-unit felt line,
+       short white keys, black keys at three-fifths of their height,
+       and one label row tight under the keys. Middle C is a small
+       brass tick in that same row, named in the legend, instead of
+       a line of its own. */
+    var WHITE = [0,2,4,5,7,9,11], kw = 42, kh = 118, felt = 3, blackH = 72;
+    var H = felt + kh + 25;
+    var whites = [], m;
+    for (m = start; m <= end; m++) if (WHITE.indexOf(((m % 12) + 12) % 12) >= 0) whites.push(m);
+    var W = whites.length * kw;
+    function whiteX(midi){ return whites.indexOf(midi) * kw; }
+    var midC = start <= 60 && end >= 60;
+    if (!onlyHand) keyboardMidC = midC;   /* the legend follows the combined strip */
+
+    /* Cap the display width by the span, so ordinary chords do not
+       stretch across the card; a wide chord still gets every pixel
+       the card has. */
+    var s = ['<svg class="keys-svg" style="max-width:' + (whites.length * 50) + 'px" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Phím đàn: ' +
+      esc(groups.map(function(g){ return g.notes.map(function(n){return n.name;}).join(" "); }).join(", ")) +
+      (midC ? ". Dấu nhỏ màu đồng là Đô giữa" : "") + '">'];
+    s.push('<rect x="0" y="0" width="' + W + '" height="' + felt + '" fill="#a8323a"/>');
+
+    whites.forEach(function(midi){
+      var mark = marked[midi];
+      s.push('<rect class="white-key' + (mark ? " mark-" + mark.hand : "") + '" data-key="' + midi +
+             '" x="' + whiteX(midi) + '" y="' + felt + '" width="' + kw + '" height="' + kh + '" rx="3"/>');
+    });
+    for (m = start; m <= end; m++){
+      if (WHITE.indexOf(((m % 12) + 12) % 12) >= 0) continue;
+      var prev = whites.filter(function(w){ return w < m; }).pop();
+      if (prev === undefined) continue;
+      var x = whiteX(prev) + kw - 12.5, mark = marked[m];
+      s.push('<rect class="black-key' + (mark ? " mark-" + mark.hand : "") + '" data-key="' + m +
+             '" x="' + x + '" y="' + felt + '" width="25" height="' + blackH + '" rx="3"/>');
+    }
+    /* small dots + names for the chord notes */
+    Object.keys(marked).map(Number).sort(function(a,b){return a-b;}).forEach(function(midi){
+      var mark = marked[midi], isWhite = WHITE.indexOf(((midi % 12) + 12) % 12) >= 0, cx;
+      if (isWhite){
+        cx = whiteX(midi) + kw / 2;
+        s.push('<circle cx="' + cx + '" cy="' + (felt + kh - 13) + '" r="4.6" fill="' +
+               (mark.hand === "right" ? "#a8323a" : "#1e6b66") + '" pointer-events="none"/>');
+      } else {
+        var prev = whites.filter(function(w){ return w < midi; }).pop();
+        cx = whiteX(prev) + kw;
+        s.push('<circle cx="' + cx + '" cy="' + (felt + blackH - 11) + '" r="3.6" fill="#fffdf7" pointer-events="none"/>');
+      }
+      s.push('<text class="key-label" x="' + cx + '" y="' + (felt + kh + 22) + '">' + esc(mark.note.name) + '</text>');
+    });
+    if (midC){
+      var cx60 = whiteX(60) + kw / 2, ty = felt + kh + 2;
+      s.push('<path class="midc-tick" pointer-events="none" d="M' + cx60 + ' ' + ty +
+             ' l4.5 5.5 h-9 Z"><title>Đô giữa</title></path>');
+    }
+    s.push('</svg>');
+    return s.join("");
+  }
+
+  /* ---------- jazz symbols ---------- */
+  var JAZZ_ITEMS = [
+    {quality:"maj7",  jazz:"△7",     title:"Trưởng bảy"},
+    {quality:"dim",   jazz:"°",      title:"Giảm", gloss:"Trong jazz hay đánh thành °7, đủ 4 nốt"},
+    {quality:"dim7",  jazz:"°7",     title:"Giảm bảy"},
+    {quality:"m7b5",  jazz:"ø7",     title:"Nửa giảm", gloss:"Khác °7 ở nốt trên cùng"},
+    {quality:"m7",    jazz:"−7",     title:"Thứ bảy", gloss:"Dấu trừ là thứ"},
+    {quality:"aug",   jazz:"+",      title:"Tăng"},
+    {quality:"7#5",   jazz:"7+5",    title:"Bảy thăng 5"},
+    {quality:"sus4",  jazz:"sus",    title:"Treo 4", gloss:"Bậc 4 thay cho bậc 3"},
+    {quality:"69",    jazz:"6/9",    title:"Thêm 6 và 9", gloss:"Không có bậc 7"},
+    {quality:"7b9",   jazz:"7(♭9)",  title:"Bảy giáng 9"},
+    {quality:"7#11",  jazz:"7(♯11)", title:"Bảy thăng 11"},
+    {quality:"7b13",  jazz:"7(♭13)", title:"Bảy giáng 13"},
+    {quality:"no3",   jazz:"(no3)",  title:"Bỏ bậc 3", gloss:"Cũng viết omit3"},
+    {quality:ALT_DEFAULT, jazz:"7alt", title:"Bảy biến đổi", gloss:"Người chơi tự chọn ♭5/♯5 và ♭9/♯9"}
+  ];
+
+  function renderJazz(){
+    var root = spellName(state.parsed.root.letterIdx, state.parsed.root.acc);
+    /* Every button already carries the root, so this stays
+       screen-reader only and the strip keeps to one row. */
+    $("jazzRoot").innerHTML = '<span class="sr-only">bấm để tra với nốt gốc ' + esc(root) + "</span>";
+    var chips = "", rows = "";
+    JAZZ_ITEMS.forEach(function(item){
+      var isAlt = !!ALT_VARIANTS[item.quality];
+      /* The alt chip follows the colour currently chosen, if any. */
+      var quality = isAlt && ALT_VARIANTS[state.parsed.quality] ? state.parsed.quality : item.quality;
+      var asChord = {root: state.parsed.root, quality: quality, slash: null};
+      var notes = realise(asChord, buildVoicing(asChord, 0), TREBLE_CENTRE)
+        .map(function(n){ return n.name; }).join("–");
+      var jazzName = root + item.jazz, familiar = chordSymbol(asChord);
+      var meaning = (jazzName !== familiar ? "= " + familiar + " · " : "") + item.title;
+      var pressed = quality === state.parsed.quality && !state.parsed.slash;
+      chips += '<button type="button" class="jazz-sym" data-jazz-quality="' + esc(quality) +
+        '" data-jazz-input="' + esc(jazzName) + '" aria-pressed="' + pressed +
+        '" title="' + esc(jazzName + " " + meaning + " · " + notes) +
+        '" aria-label="Tra ' + esc(jazzName) + ', ' + esc(item.title.toLowerCase()) + '">' +
+        esc(jazzName) + '</button>';
+      rows += '<div class="jazz-row"><span class="glyph">' + esc(jazzName) + '</span> ' +
+        esc(meaning) + ' · <span class="notes">' + esc(notes) + '</span>' +
+        (item.gloss ? '<br>' + esc(item.gloss) : "") + '</div>';
+    });
+    chips +=
+      '<span class="jazz-sym reference" title="N.C. — no chord, đoạn đó không đánh hợp âm">N.C.</span>' +
+      '<span class="jazz-sym reference" title="% — lặp lại hợp âm của ô nhịp trước">%</span>';
+    rows +=
+      '<div class="jazz-row"><span class="glyph">N.C.</span> No chord<br>Đoạn đó không đánh hợp âm — không có nốt để tra.</div>' +
+      '<div class="jazz-row"><span class="glyph">%</span> Lặp ô nhịp<br>Đánh lại hợp âm của ô nhịp trước — không có nốt để tra.</div>';
+    $("jazzGrid").innerHTML = chips;
+    $("jazzExplain").innerHTML = rows;
+  }
+
+  /* The jazz spelling next to the familiar name, plus the caveats a
+     student needs for △, ° and alt. */
+  function renderJazzResult(symbol){
+    var parsed = state.parsed;
+    var root = spellName(parsed.root.letterIdx, parsed.root.acc);
+    var slash = parsed.slash ? "/" + spellName(parsed.slash.letterIdx, parsed.slash.acc) : "";
+    var alt = ALT_VARIANTS[parsed.quality];
+    var el = $("equivalence"), jazz = JAZZ_SUFFIX[parsed.quality];
+
+    if (alt){
+      el.innerHTML = esc(root + "7alt" + slash) + ' <span class="eq-sign">=</span> ' +
+        esc(root + "7(" + alt.fiveLabel + ", " + alt.nineLabel + ")" + slash) +
+        " <small>cách đánh đang chọn</small>";
+      el.className = "equivalence on";
+    } else if (jazz && jazz !== QUALITIES[parsed.quality].suffix){
+      el.innerHTML = esc(root + jazz + slash) + ' <span class="eq-sign">=</span> ' + esc(symbol);
+      el.className = "equivalence on";
+    } else {
+      el.textContent = ""; el.className = "equivalence";
+    }
+
+    var note = $("chordNote");
+    if (alt){
+      function group(label, attr, options, current){
+        return '<div><div class="ctl-label">' + label + '</div><div class="segmented" role="group" aria-label="' +
+          label + '">' + options.map(function(o){
+            return '<button type="button" data-' + attr + '="' + o[0] + '" aria-pressed="' +
+              (current === o[0]) + '">' + o[1] + '</button>';
+          }).join("") + "</div></div>";
+      }
+      note.innerHTML = '<div class="chord-note"><p><b>Alt không có một đáp án duy nhất.</b> ' +
+        "Dưới đây là một cách đánh phổ biến, " + esc(root + "7(" + alt.fiveLabel + ", " + alt.nineLabel + ")") +
+        "; đổi bậc 5 hoặc bậc 9 để nghe các màu còn lại, khuông nhạc và phím đàn sẽ đổi theo.</p>" +
+        '<div class="alt-controls">' +
+        group("Bậc 5", "alt-five", [["b5","♭5"],["s5","♯5"]], alt.five) +
+        group("Bậc 9", "alt-nine", [["b9","♭9"],["s9","♯9"]], alt.nine) +
+        "</div></div>";
+    } else if (parsed.triangleAlone && parsed.quality === "maj7"){
+      note.innerHTML = '<div class="chord-note"><p><b>△ đứng một mình:</b> ở đây ' + esc(root + "△") +
+        " được hiểu theo thói quen jazz là " + esc(root + "maj7") +
+        ". Có người dùng △ chỉ để chỉ hợp âm trưởng thường, nên gặp trong bản nhạc thật hãy nhìn cả giai điệu xung quanh.</p></div>";
+    } else if (parsed.quality === "dim"){
+      note.innerHTML = '<div class="chord-note"><p><b>Trong jazz,</b> ' + esc(root + "°") +
+        " thường được đánh thành 4 nốt " + esc(root + "°7") + " (" + esc(root + "dim7") +
+        "). Chọn °7 trong bảng ký hiệu jazz để xem và nghe đủ 4 nốt.</p></div>";
+    } else {
+      note.innerHTML = "";
+    }
+  }
+
+  /* ---------- render ---------- */
+  function render(){
+    clearTimers(); clearPlaying();
+    var parsed = state.parsed, q = QUALITIES[parsed.quality];
+    state.voicing = buildVoicing(parsed, state.inversion);
+    state.right = realise(parsed, state.voicing, TREBLE_CENTRE);
+    state.left  = realise(parsed, state.voicing, BASS_CENTRE);
+
+    var symbol = chordSymbol(parsed);
+    $("symbol").innerHTML = esc(symbol).replace("/", '<span class="slash">/</span>');
+    $("vnName").textContent = chordVN(parsed) +
+      (!parsed.slash && state.inversion ? " · đảo " + state.inversion : "");
+    $("desc").textContent = q.desc;
+    renderJazzResult(symbol);
+    $("formula").textContent = q.intervals.map(function(iv){
+      return degreeLabel(iv[0], iv[1]); }).join(" – ") +
+      (parsed.slash ? "  / " + spellName(parsed.slash.letterIdx, parsed.slash.acc) : "");
+    $("noteNames").textContent = state.right.map(function(n){ return n.name; }).join("  ");
+
+    $("pills").innerHTML = state.right.map(function(n){
+      return '<button type="button" class="pill" data-pill="' + n.index + '" data-index="' + n.index +
+        '" aria-label="Nghe nốt ' + esc(n.name) + '"><span class="n">' + esc(n.name) + '</span><span class="d">' +
+        (n.degree ? "bậc " + esc(degreeLabel(n.degree, n.baseSemi)) : "nốt bass") + '</span></button>';
+    }).join("");
+
+    /* thế tay */
+    var wrap = $("inversionWrap");
+    if (parsed.slash){
+      wrap.innerHTML = '<div class="ctl-label">Thế tay</div><div class="inversion-note">Nốt bass ' +
+        esc(spellName(parsed.slash.letterIdx, parsed.slash.acc)) + ' nằm thấp nhất</div>';
+    } else {
+      /* Inversions are named from the chord's core, so an extended
+         chord still stops at the third inversion. */
+      var count = Math.min(q.intervals.length, 4), btns = "";
+      for (var i = 0; i < count; i++)
+        btns += '<button type="button" data-inversion="' + i + '" aria-pressed="' +
+          (state.inversion === i) + '">' + (i === 0 ? "Gốc" : "Đảo " + i) + '</button>';
+      wrap.innerHTML = '<div class="ctl-label" id="invLabel">Thế tay</div>' +
+        '<div class="segmented" role="group" aria-labelledby="invLabel" id="inversionCtl">' + btns + '</div>';
+    }
+
+    $("staffRight").innerHTML = staffSVG("right", state.right);
+    $("staffLeft").innerHTML  = staffSVG("left", state.left);
+    $("footRight").innerHTML = "Tay phải: <b>" +
+      state.right.map(function(n){ return esc(n.name); }).join(" – ") + "</b> (thấp lên cao)";
+    $("footLeft").innerHTML = "Tay trái: <b>" +
+      state.left.map(function(n){ return esc(n.name); }).join(" – ") + "</b> (thấp lên cao)";
+    /* The portrait-phone grand staff is always in the page too; CSS
+       shows it instead of the two cards, so rotating the phone
+       needs no re-render. One caption, a short line per hand. */
+    $("staffGrand").innerHTML = grandStaffSVG();
+    $("footGrand").innerHTML = "Tay phải: <b>" +
+      state.right.map(function(n){ return esc(n.name); }).join(" – ") + "</b><br>Tay trái: <b>" +
+      state.left.map(function(n){ return esc(n.name); }).join(" – ") + "</b> (thấp lên cao)";
+
+    renderKeyboard();
+    renderAnalysis();
+    renderFingering();
+    syncPicker();
+    renderJazz();
+    document.title = symbol + " · Từ điển hợp âm";
+  }
+
+  function renderKeyboard(){
+    /* Both renderings are always in the page; CSS shows the combined
+       keyboard on desktop/landscape and the per-hand strips on a
+       portrait phone, so rotating the phone needs no re-render. */
+    $("keyboard").innerHTML =
+      '<div class="keys-combined">' + keyboardSVG() + "</div>" +
+      '<div class="keys-split">' +
+        '<figure class="keys-hand"><figcaption><i style="background:#a8323a"></i>Tay phải · khoá Sol</figcaption>' +
+          keyboardSVG("right") + "</figure>" +
+        '<figure class="keys-hand"><figcaption><i style="background:#1e6b66"></i>Tay trái · khoá Fa</figcaption>' +
+          keyboardSVG("left") + "</figure>" +
+      "</div>";
+    $("keysTitle").textContent = "Phím đàn — cả hai tay";
+    $("keysLegend").innerHTML =
+      '<span><i style="background:#1e6b66"></i>Tay trái</span>' +
+      '<span><i style="background:#a8323a"></i>Tay phải</span>' +
+      (keyboardMidC
+        ? '<span><span class="midc-key" aria-hidden="true"><svg width="9" height="6" viewBox="0 0 9 6"><path d="M4.5 0 9 6H0Z" fill="currentColor"/></svg></span>Đô giữa</span>'
+        : "");
+  }
+
+  function renderAnalysis(){
+    var rows = state.right.map(function(n){
+      return "<tr><td class=\"note-cell\">" + esc(n.name) + '<span class="vn">' + esc(n.vn) + "</span></td>" +
+        "<td>" + (n.degree ? esc(degreeLabel(n.degree, n.baseSemi)) : "bass") + "</td>" +
+        "<td>" + (n.degree ? esc(intervalVN(n.degree, n.baseSemi)) : "Nốt bass dưới hợp âm") + "</td>" +
+        "<td>" + (n.baseSemi === null ? "—" : n.baseSemi) + "</td></tr>";
+    }).join("");
+    $("analysis").innerHTML =
+      "<table><thead><tr><th>Nốt</th><th>Bậc</th><th>Quãng từ nốt gốc</th><th>Nửa cung</th></tr></thead>" +
+      "<tbody>" + rows + "</tbody></table>" +
+      '<p class="note">Thứ tự trong bảng là thứ tự trên khuông, từ nốt thấp nhất lên.</p>';
+  }
+
+  function renderFingering(){
+    var n = state.right.length;
+    var span = state.right[n-1].midi - state.right[0].midi;
+    var plans = {
+      2:["1 5","5 1"], 3:["1 3 5","5 3 1"], 4:["1 2 3 5","5 3 2 1"], 5:["1 2 3 4 5","5 4 3 2 1"]
+    };
+    var html = "";
+    if (plans[n] && span <= 12){
+      [["Tay phải", plans[n][0], "right"], ["Tay trái", plans[n][1], "left"]].forEach(function(row){
+        html += '<div class="finger-row"><span class="who">' + row[0] + '</span><span class="fingers">' +
+          row[1].split(" ").map(function(f){
+            return '<span class="finger ' + row[2] + '">' + f + '</span>'; }).join("") +
+          "</span></div>";
+      });
+      html += '<p class="note">Số ngón tính từ nốt thấp nhất: 1 là ngón cái, 5 là ngón út. ' +
+              "Đây là thế tay khởi đầu — tay nhỏ hoặc hợp âm có nhiều phím đen thì thầy cô có thể đổi ngón cho vừa tay.</p>";
+    } else {
+      html += '<p class="note" style="margin-top:0">Thế tay này trải ' + span +
+        " nửa cung với " + n + " nốt, quá rộng cho một bàn tay học sinh. " +
+        "Khi chơi thật, hãy chia cho hai tay — tay trái giữ nốt gốc" +
+        (state.right.some(function(x){ return x.degree === 5; }) ? " và bậc 5" : "") +
+        ", tay phải bấm các nốt còn lại — hoặc bỏ bớt bậc 5 nếu cần.</p>";
+    }
+    $("fingering").innerHTML = html;
+  }
+
+  /* ---------- picker ---------- */
+  function syncPicker(){
+    var rootAscii = LETTERS[state.parsed.root.letterIdx] + accAscii(state.parsed.root.acc);
+    document.querySelectorAll("#rootPicker .pick").forEach(function(b){
+      b.setAttribute("aria-pressed", b.dataset.root === rootAscii ? "true" : "false");
+    });
+    document.querySelectorAll("#qualityPicker .pick").forEach(function(b){
+      b.setAttribute("aria-pressed", b.dataset.quality === state.parsed.quality ? "true" : "false");
+    });
+  }
+  function buildPicker(){
+    $("rootPicker").innerHTML = PICK_ROOTS.map(function(r){
+      var n = parseNoteName(r);
+      return '<button type="button" class="pick root" data-root="' + r + '" aria-pressed="false">' +
+        esc(spellName(n.letterIdx, n.acc)) + "</button>";
+    }).join("");
+    $("qualityPicker").innerHTML = PICK_QUALITIES.map(function(k){
+      return '<button type="button" class="pick" data-quality="' + k + '" aria-pressed="false">' +
+        esc(QUALITIES[k].pick) + "</button>";
+    }).join("");
+    $("rootPicker").addEventListener("click", function(e){
+      var b = e.target.closest("[data-root]"); if (!b) return;
+      state.parsed = {root: parseNoteName(b.dataset.root), quality: state.parsed.quality, slash: null};
+      state.inversion = 0; $("chordInput").value = chordAscii(state.parsed); hideError(); render();
+    });
+    $("qualityPicker").addEventListener("click", function(e){
+      var b = e.target.closest("[data-quality]"); if (!b) return;
+      state.parsed = {root: state.parsed.root, quality: b.dataset.quality, slash: null};
+      state.inversion = 0; $("chordInput").value = chordAscii(state.parsed); hideError(); render();
+    });
+  }
+
+  function hideError(){ $("errorBox").hidden = true; }
+  function lookup(text){
+    var parsed = parseChord(text);
+    if (!parsed){
+      var box = $("errorBox");
+      box.innerHTML = "Chưa nhận ra hợp âm <b>" + esc(text.trim() || "…") + "</b>. " +
+        "Hãy viết theo kiểu Cm7, F♯maj7, B♭7, Am7♭5, C/E, C△7, Cø7, C-7 — hoặc bấm chọn trong bảng ký hiệu jazz bên dưới.";
+      box.hidden = false;
+      return false;
+    }
+    hideError();
+    state.parsed = parsed; state.inversion = 0;
+    render();
+    /* On a phone the input, the result and the whole treble staff
+       now share the first screen, so a finished lookup simply
+       returns to the top instead of scrolling the input away. A
+       touch tablet (the same query as the tablet CSS) does the
+       same; a computer with a mouse never moves. */
+    if (window.innerWidth <= 640 || isTouchTablet()){
+      var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({top: 0, behavior: reduced ? "auto" : "smooth"});
+    }
+    return true;
+  }
+
+  /* ---------- wiring ---------- */
+  $("examples").innerHTML += EXAMPLES.map(function(x){
+    return '<button type="button" class="chip" data-example="' + esc(x) + '">' + esc(x) + "</button>";
+  }).join("") + '<button type="button" class="chip random" id="btnRandom"><span class="random-full">Hợp âm ngẫu nhiên</span><span class="random-short">Ngẫu nhiên</span></button>';
+
+  $("chordSuggestions").innerHTML = PICK_ROOTS.reduce(function(acc, r){
+    return acc + PICK_QUALITIES.map(function(k){
+      return '<option value="' + r + QUALITIES[k].ascii + '"></option>'; }).join("");
+  }, "");
+
+  $("supported").innerHTML = "Ký hiệu tra được: " +
+    ["C","Cm","C7","Cmaj7","Cm7","Cdim","Cdim7","Cm7♭5","Caug","Csus2","Csus4","C6","Cm6","Cadd9",
+     "C9","Cmaj9","Cm9","C11","Cm11","C13","C7♭9","C7♯9","C7♭5","C7♯5","C6/9","C5","C/E","Am/G"]
+    .map(function(x){ return "<code>" + x + "</code>"; }).join(" ") +
+    ", ký hiệu jazz " +
+    ["C△7","C△","C°","C°7","Co7","Cø7","C-7","C+","C7+5","CM7","Cma7","Cmi7","Csus",
+     "C(no3)","C7(b9)","C7(#11)","C7(b13)","C7alt"]
+    .map(function(x){ return "<code>" + x + "</code>"; }).join(" ") +
+    " — với mọi nốt gốc, kể cả thăng giáng kép, và cả cách viết tiếng Việt như <code>Đô thứ 7</code> hay <code>Si giáng 7</code>.";
+
+  $("searchForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    if (lookup($("chordInput").value)) $("chordInput").blur();
+  });
+  $("examples").addEventListener("click", function(e){
+    var chip = e.target.closest("[data-example]");
+    if (chip){ $("chordInput").value = chip.dataset.example; lookup(chip.dataset.example); return; }
+    if (e.target.closest("#btnRandom")){
+      var r = PICK_ROOTS[Math.floor(Math.random() * PICK_ROOTS.length)];
+      var k = PICK_QUALITIES[Math.floor(Math.random() * PICK_QUALITIES.length)];
+      var text = r + QUALITIES[k].ascii;
+      $("chordInput").value = text; lookup(text);
+    }
+  });
+
+  document.querySelector(".staves").addEventListener("click", function(e){
+    var mini = e.target.closest("[data-staff-play]");
+    if (mini){
+      var parts = mini.dataset.staffPlay.split(":");
+      play(parts[1], parts[0]);
+      return;
+    }
+    var g = e.target.closest(".staff-note");
+    if (g){
+      var hand = g.dataset.hand;
+      playSingle(hand, (hand === "right" ? state.right : state.left)[Number(g.dataset.index)]);
+    }
+  });
+  $("pills").addEventListener("click", function(e){
+    var b = e.target.closest("[data-pill]"); if (!b) return;
+    playSingle("right", state.right[Number(b.dataset.index)]);
+  });
+  $("keyboard").addEventListener("click", function(e){
+    var key = e.target.closest("[data-key]"); if (!key || !ensureAudio()) return;
+    var midi = Number(key.dataset.key);
+    var known = state.right.concat(state.left).filter(function(n){ return n.midi === midi; })[0];
+    if (known){
+      playSingle(state.right.indexOf(known) >= 0 ? "right" : "left", known);
+    } else {
+      clearTimers(); clearPlaying();
+      playTone(midi, ctx.currentTime + 0.02, 0.7, newBus());
+      key.classList.add("playing");
+      later(clearPlaying, 1200);
+    }
+  });
+  $("inversionWrap").addEventListener("click", function(e){
+    var b = e.target.closest("[data-inversion]"); if (!b) return;
+    state.inversion = Number(b.dataset.inversion);
+    render();
+  });
+  $("toggleNames").addEventListener("click", function(){
+    state.showNames = !state.showNames;
+    this.setAttribute("aria-pressed", state.showNames ? "true" : "false");
+    $("staffRight").innerHTML = staffSVG("right", state.right);
+    $("staffLeft").innerHTML  = staffSVG("left", state.left);
+    $("staffGrand").innerHTML = grandStaffSVG();
+  });
+
+  $("jazzGrid").addEventListener("click", function(e){
+    var b = e.target.closest("[data-jazz-quality]"); if (!b) return;
+    state.parsed = {root: state.parsed.root, quality: b.dataset.jazzQuality, slash: null};
+    state.inversion = 0;
+    $("chordInput").value = b.dataset.jazzInput;
+    hideError(); render();
+    var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (window.innerWidth <= 640 || isTouchTablet()){
+      window.scrollTo({top: 0, behavior: reduced ? "auto" : "smooth"});
+    } else {
+      document.querySelector(".result-head").scrollIntoView(
+        {behavior: reduced ? "auto" : "smooth", block: "start"});
+    }
+  });
+  $("chordNote").addEventListener("click", function(e){
+    var five = e.target.closest("[data-alt-five]");
+    var nine = e.target.closest("[data-alt-nine]");
+    var alt = ALT_VARIANTS[state.parsed.quality];
+    if (!alt || (!five && !nine)) return;
+    state.parsed.quality = "alt-" + (five ? five.dataset.altFive : alt.five) +
+                           "-" + (nine ? nine.dataset.altNine : alt.nine);
+    state.inversion = 0;
+    render();
+  });
+
+  /* The quick picker always starts closed — never remember a
+     previous open state, including a back/forward restore. */
+  $("picker").open = false;
+  window.addEventListener("pageshow", function(){ $("picker").open = false; });
+  buildPicker();
+  render();
+}
+
+if (typeof document !== "undefined" && document.getElementById("chordInput")) initApp();
+</script>
+</body>
+</html>
