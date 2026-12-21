@@ -868,6 +868,20 @@
     body{background:#fff}
     .card,.keys-card,.staff-card{box-shadow:none}
   }
+
+  /* Nút về trang chủ học sinh: nằm trong hàng tiêu đề của khung tìm kiếm
+     nên không bao giờ đè lên khuông nhạc hay phím đàn. */
+  .mv-home{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 14px;margin-left:auto;border:1.5px solid rgba(244,241,234,.45);border-radius:999px;color:var(--panel-ink);background:rgba(244,241,234,.08);font-size:13.5px;font-weight:700;line-height:1;text-decoration:none;white-space:nowrap;align-self:center;-webkit-tap-highlight-color:transparent}
+  .mv-home span{font-size:18px;line-height:1}
+  .mv-home:hover{background:rgba(244,241,234,.18)}
+  .mv-home:focus-visible{outline:3px solid #f2c14e;outline-offset:2px}
+  @media (max-width:640px){
+    .search-head{display:flex;margin:0 0 7px}
+    .search-head h1,.search-head .lede{display:none}
+    .mv-home{margin-left:0;min-height:42px}
+  }
+  html.touch-tablet-landscape .mv-home{margin:8px 0 0}
+
 </style>
 </head>
 <body>
@@ -877,6 +891,7 @@
     <div class="search-head">
       <h1>Nhập hợp âm cần tra</h1>
       <p class="lede">Ví dụ <b>Cm7</b>, <b>F♯maj7</b>, <b>B♭7</b>, jazz <b>C△7</b>, <b>Cø7</b> — hoặc tiếng Việt <b>Đô thứ 7</b>.</p>
+      <a class="mv-home" href="https://mvstudio238.github.io/" aria-label="Về trang chủ Công cụ hỗ trợ học nhạc"><span aria-hidden="true">⌂</span> Trang chủ</a>
     </div>
     <form id="searchForm" autocomplete="off">
       <div class="search-row">
